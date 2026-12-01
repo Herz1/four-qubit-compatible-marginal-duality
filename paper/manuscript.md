@@ -180,6 +180,12 @@ for every k. QED.
 
 This theorem includes single-support weights and arbitrary mixtures of pairwise disjoint blocks. It does not cover overlapping subsets.
 
+### 4.4 Fully separable global states
+
+For a pure product input rho=|phi_1><phi_1| tensor ... tensor |phi_n><phi_n|, choose local unitaries U_i mapping |0> to |phi_i>, and let U be their tensor product. For every subset I, the reduced term rho_I tensor I_{I^c}/2^{n-|I|} is the conjugate by U of the aligned term. Hence H_mu(rho)=U T_mu U^*, so the spectra are exactly equal.
+
+For a fully separable mixed state rho=sum_a p_a rho_a, with each rho_a a pure product state, linearity gives H_mu(rho)=sum_a p_a U_a T_mu U_a^*. Convexity of every Ky Fan sum then yields the full majorization relation. This local-unitary covariance boundary case is included for completeness and is not claimed as a new resolution of the conjecture.
+
 ## 5. Local swaps and the Möbius transform
 
 Let F_i swap the i-th qubit between two copies of the four-qubit Hilbert space, and let F_I be the product of F_i over i in I. The partial-swap identity gives
@@ -219,7 +225,7 @@ The permutation-invariant triple-layer test addresses the separate reduction tr(
 
 ### 6.1 Implementation validation
 
-The core regression suite currently contains 12 tests. It checks:
+The core regression suite currently contains 14 tests. It checks:
 - all 16 reset superoperators against direct partial-trace reconstruction;
 - trace, positivity, Hermiticity, and target diagonal formulas;
 - equality of complementary marginal spectra for pure states;
@@ -229,7 +235,7 @@ The core regression suite currently contains 12 tests. It checks:
 - the Boolean-lattice cover primal/dual;
 - the local-swap Walsh transform;
 - the disjoint-support theorem numerically;
-- the universal k=1 and k=15 endpoint inequalities.
+- the universal k=1 and k=15 endpoint inequalities;\n- exact spectral equality for pure product inputs and majorization for fully separable mixtures.
 
 The suite passes on the local Windows machine with NumPy 2.2.6 and SciPy's HiGHS LP solver. See audit/test-run.txt.
 

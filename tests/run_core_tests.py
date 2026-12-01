@@ -14,6 +14,10 @@ from test_cover_dual import test_boolean_lattice_cover_primal_dual
 from test_swap_distribution import test_joint_swap_distribution_is_nonnegative_and_inverts_moments
 from test_disjoint_support import test_disjoint_support_majorization_numerically
 from test_endpoint_theorems import test_universal_endpoint_kyfan_inequalities_k1_and_k15
+from test_separable_states import (
+ test_product_inputs_have_exactly_aligned_spectrum,
+ test_fully_separable_mixtures_satisfy_majorization,
+)
 for f in [
  test_all_16_reset_maps_against_direct_contraction,
  test_empty_and_full_masks,
@@ -27,6 +31,8 @@ for f in [
  test_joint_swap_distribution_is_nonnegative_and_inverts_moments,
  test_disjoint_support_majorization_numerically,
  test_universal_endpoint_kyfan_inequalities_k1_and_k15,
+ test_product_inputs_have_exactly_aligned_spectrum,
+ test_fully_separable_mixtures_satisfy_majorization,
 ]:
  f();print("PASS",f.__name__,flush=True)
 print("ALL CORE TESTS PASSED")

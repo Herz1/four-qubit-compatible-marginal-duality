@@ -34,7 +34,7 @@
     "actual_tr_W_minus_I_positive": 2.0,
     "is_counterexample_to_original_conjecture": false
   },
-  "core_tests": "12/12 pass; see tmp/core_tests_final.log",
+  "core_tests": "14/14 pass; see audit/test-run.txt",
   "alternating_lp_seesaw": {
     "starts_per_k": 32,
     "ky_fan_indices": 15,

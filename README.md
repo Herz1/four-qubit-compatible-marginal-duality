@@ -59,7 +59,7 @@ Requirements: Python 3.11+, NumPy, SciPy.
     python -m pip install -r requirements.txt
     python tests/run_core_tests.py
 
-The recorded successful run is audit/test-run.txt. Additional experiments and fixed seeds are documented in docs/reproducibility.md.
+The recorded successful run is audit/test-run.txt (14 tests). Additional experiments and fixed seeds are documented in docs/reproducibility.md.
 
 ## Repository and manuscript
 
@@ -68,3 +68,4 @@ Public repository: https://github.com/Herz1/four-qubit-compatible-marginal-duali
 Main research note: paper/manuscript.md
 
 This is a work in progress, not a complete proof of the general conjecture and not a refereed publication.
+3. Full majorization for fully separable global states; pure product inputs have exactly the aligned target spectrum.

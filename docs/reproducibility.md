@@ -18,7 +18,7 @@ Expected final line:
 
     ALL CORE TESTS PASSED
 
-A recorded successful run is included in audit/test-run.txt. The test suite includes direct comparison of all 16 marginal-reset superoperators against explicit partial traces, target-spectrum checks, complementary Schmidt-spectrum checks, primal/dual LP consistency, the local-swap Walsh transform, the disjoint-support theorem, and the k=1 / k=15 endpoint inequalities.
+A recorded successful run is included in audit/test-run.txt. The 14-test suite includes direct comparison of all 16 marginal-reset superoperators against explicit partial traces, target-spectrum checks, complementary Schmidt-spectrum checks, primal/dual LP consistency, the local-swap Walsh transform, the disjoint-support theorem, the k=1 / k=15 endpoint inequalities, and fully separable-state cases.
 
 ## Main numerical experiments
 
