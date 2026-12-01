@@ -9,3 +9,4 @@
 
 The raw experiments are floating-point exploratory checks, not proofs.
 - lp_seesaw_summary.json: 480 alternating fixed-projector max-min LP / top-eigenvector starts; heuristic only.
+- marginal_hamiltonian_30k_summary.json: 30,000-case direct search of the equivalent operator inequality.

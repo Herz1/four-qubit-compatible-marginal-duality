@@ -44,5 +44,12 @@
     "best_k": 9,
     "seed": 20261223,
     "interpretation": "heuristic alternating LP/eigenvector search; not a proof"
+  },
+  "marginal_hamiltonian_30k": {
+    "samples": 30000,
+    "best_gap": 2.842170943040401e-14,
+    "seed": 20261214,
+    "operator_inequality": "K_k(M_y(rho)) <= k+C(y)",
+    "interpretation": "random exploratory search; no proof"
   }
 }
