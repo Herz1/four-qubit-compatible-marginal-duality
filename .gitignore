@@ -1,0 +1,18 @@
+# Runtime logs and caches
+tmp/
+__pycache__/
+*.pyc
+
+# Downloaded third-party source documents; cite canonical URLs instead
+sources/*.pdf
+sources/*.html
+
+# Exploratory raw outputs not included in the curated public release
+data/dual_witness_stress.json
+data/cover_dual_samples.json
+data/poset_flow_sweep.json
+data/mobius_audit.json
+data/matching_lp_sweep.json
+data/all_subset_matching_sweep.json
+data/grouping_discovery.json
+data/dual_lp_sweep.json

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "alhejji_2026_kyfan.pdf",
+    "bytes": 3038,
+    "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+    "magic": "3c21444f4354595045206874",
+    "looks_pdf": false
+  },
+  {
+    "name": "alhejji_kelson_packer_2026.pdf",
+    "bytes": 391116,
+    "sha256": "7c2b3ec3d3ab0afdcc798a6c4649f6d1cda76a5e2e37fdc3730b0730ab15ca1b",
+    "magic": "255044462d312e370a25bff7",
+    "looks_pdf": true
+  },
+  {
+    "name": "alhejji_knill_2024.pdf",
+    "bytes": 335485,
+    "sha256": "a6b9945e608bed4741b680fb4a56ce90a0dd97d6771e7dd1f56e9736d8454802",
+    "magic": "255044462d312e340a25c7ec",
+    "looks_pdf": true
+  },
+  {
+    "name": "alhejji_kyfan_lp_2024.pdf",
+    "bytes": 611944,
+    "sha256": "934bf967f7dde0b0fabb1e8341f3ff6f6abbde442f1bbc5a31cd77296c07e0fb",
+    "magic": "255044462d312e350a25bff7",
+    "looks_pdf": true
+  },
+  {
+    "name": "mazziotti_qubit_marginals_2026.pdf",
+    "bytes": 377608,
+    "sha256": "adee5f99e4e9d92dcb21d3e2c052821449dc270b7f3845702fa41a5c50a9335e",
+    "magic": "255044462d312e370a25bff7",
+    "looks_pdf": true
+  },
+  {
+    "name": "n4_general_weights_research_note.html",
+    "bytes": 12996,
+    "sha256": "af41afbddaacab1c4ba9a9333da8244cb7bc0bcc74bc595cdb9aea55101d506d",
+    "magic": "3c21444f4354595045206874",
+    "looks_pdf": false
+  },
+  {
+    "name": "song_chen_2026.pdf",
+    "bytes": 350037,
+    "sha256": "18929744986d2192176abd33fdf0792ead6cf1bbba21d7ed43a6b5eb9b0e4ba3",
+    "magic": "255044462d312e370a25bff7",
+    "looks_pdf": true
+  },
+  {
+    "name": "songchen_n4_uniform_note.pdf",
+    "bytes": 319683,
+    "sha256": "35eb892ead8c957c85bf136365765d8fe24da302e8d82f38dd03cf0226b09ccc",
+    "magic": "255044462d312e370a25d0d4",
+    "looks_pdf": true
+  }
+]

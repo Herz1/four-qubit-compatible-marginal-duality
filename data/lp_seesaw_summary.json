@@ -1,0 +1,10 @@
+{
+  "starts_per_k": 32,
+  "ky_fan_indices": 15,
+  "total_alternating_starts": 480,
+  "max_iterations": 60,
+  "best_signed_gap": 2.55351295663786e-15,
+  "best_k": 10,
+  "seed": 20261220,
+  "interpretation": "heuristic alternating LP/eigenvector search; not a proof"
+}

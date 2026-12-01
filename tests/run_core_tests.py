@@ -1,0 +1,32 @@
+from test_reset_maps import (
+ test_all_16_reset_maps_against_direct_contraction,
+ test_empty_and_full_masks,
+ test_targets_are_probability_vectors,
+)
+from test_pair_problem import (
+ test_pair_target_formula_for_all_basis_strings,
+ test_complementary_pair_spectra_for_pure_states,
+)
+from test_lp import test_lp_matches_simplex_grid_lower_bound
+from test_dual_game import test_primal_dual_zero_sum_game_certificate
+from test_dual_witness import test_small_dual_witness_matches_full_zero_sum_game
+from test_cover_dual import test_boolean_lattice_cover_primal_dual
+from test_swap_distribution import test_joint_swap_distribution_is_nonnegative_and_inverts_moments
+from test_disjoint_support import test_disjoint_support_majorization_numerically
+from test_endpoint_theorems import test_universal_endpoint_kyfan_inequalities_k1_and_k15
+for f in [
+ test_all_16_reset_maps_against_direct_contraction,
+ test_empty_and_full_masks,
+ test_targets_are_probability_vectors,
+ test_pair_target_formula_for_all_basis_strings,
+ test_complementary_pair_spectra_for_pure_states,
+ test_lp_matches_simplex_grid_lower_bound,
+ test_primal_dual_zero_sum_game_certificate,
+ test_small_dual_witness_matches_full_zero_sum_game,
+ test_boolean_lattice_cover_primal_dual,
+ test_joint_swap_distribution_is_nonnegative_and_inverts_moments,
+ test_disjoint_support_majorization_numerically,
+ test_universal_endpoint_kyfan_inequalities_k1_and_k15,
+]:
+ f();print("PASS",f.__name__,flush=True)
+print("ALL CORE TESTS PASSED")

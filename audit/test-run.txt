@@ -1,0 +1,20 @@
+Core regression suite on the local Windows machine
+Python 3.11
+NumPy 2.2.6
+SciPy HiGHS LP backend
+
+PASS test_all_16_reset_maps_against_direct_contraction
+PASS test_empty_and_full_masks
+PASS test_targets_are_probability_vectors
+PASS test_pair_target_formula_for_all_basis_strings
+PASS test_complementary_pair_spectra_for_pure_states
+PASS test_lp_matches_simplex_grid_lower_bound
+PASS test_primal_dual_zero_sum_game_certificate
+PASS test_small_dual_witness_matches_full_zero_sum_game
+PASS test_boolean_lattice_cover_primal_dual
+PASS test_joint_swap_distribution_is_nonnegative_and_inverts_moments
+PASS test_disjoint_support_majorization_numerically
+PASS test_universal_endpoint_kyfan_inequalities_k1_and_k15
+
+ALL CORE TESTS PASSED
+PY_COMPILE=PASS

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02",
+  "full_nonempty_weight_sweep": {
+    "samples": 50000,
+    "largest_positive_kyfan_gap": 1.3081813828561583e-15
+  },
+  "proper_nonempty_weight_sweep": {
+    "samples": 50000,
+    "largest_positive_kyfan_gap": 6.487624201795789e-16
+  },
+  "marginal_hamiltonian_sweep": {
+    "samples": 10000,
+    "largest_positive_residual": 4.263256414560601e-14
+  },
+  "dual_witness_lp_stress": {
+    "samples": 3000,
+    "infeasible_samples": 0,
+    "minimum_witness_margin": -0.0
+  },
+  "boolean_ideal_flow_audit": {
+    "samples": 1000,
+    "downward_flow_failures": 1,
+    "minimum_upper_ideal_sum": -0.09947663068408708
+  },
+  "symmetric_triple_layer": {
+    "direct_samples": 2000,
+    "seesaw_starts": 200,
+    "best_positive_trace": 3.0,
+    "gap_to_3": 0.0
+  },
+  "stronger_operator_bound_counterexample": {
+    "state": "four-qubit GHZ",
+    "lambda_max_W_minus_I_minus_3rho": 1.0,
+    "actual_tr_W_minus_I_positive": 2.0,
+    "is_counterexample_to_original_conjecture": false
+  },
+  "core_tests": "12/12 pass; see tmp/core_tests_final.log",
+  "alternating_lp_seesaw": {
+    "starts_per_k": 32,
+    "ky_fan_indices": 15,
+    "total_alternating_starts": 480,
+    "max_iterations": 60,
+    "best_signed_gap": 2.55351295663786e-15,
+    "best_k": 10,
+    "seed": 20261220,
+    "interpretation": "heuristic alternating LP/eigenvector search; not a proof"
+  }
+}
