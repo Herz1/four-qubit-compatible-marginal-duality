@@ -88,7 +88,7 @@ Core dependencies: NumPy and SciPy. The scripts use fixed random seeds and write
 
 ## Publication status
 
-No GitHub repository has been created or pushed in this run. The manuscript is a research note, not a refereed paper, and the main conjecture remains unresolved.
+This public repository is a work-in-progress research note: https://github.com/Herz1/four-qubit-compatible-marginal-duality. The manuscript is not refereed, and the main conjecture remains unresolved.
 
 
 ## Additional prior-art audit
