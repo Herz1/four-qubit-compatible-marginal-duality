@@ -36,13 +36,13 @@
   },
   "core_tests": "14/14 pass; see audit/test-run.txt",
   "alternating_lp_seesaw": {
-    "starts_per_k": 32,
+    "starts_per_k": 64,
     "ky_fan_indices": 15,
-    "total_alternating_starts": 480,
-    "max_iterations": 60,
-    "best_signed_gap": 2.55351295663786e-15,
-    "best_k": 10,
-    "seed": 20261220,
+    "total_alternating_starts": 960,
+    "max_iterations": 80,
+    "best_signed_gap": 2.6645352591003757e-15,
+    "best_k": 9,
+    "seed": 20261223,
     "interpretation": "heuristic alternating LP/eigenvector search; not a proof"
   }
 }

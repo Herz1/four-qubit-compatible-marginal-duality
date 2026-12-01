@@ -37,7 +37,7 @@ The repository includes reproducible finite searches:
 - 50,000 random proper-nonempty-subset cases;
 - 30,000 marginal-Hamiltonian samples;
 - 3,000 direct dual-witness LP instances;
-- 480 alternating LP/eigenvector seesaw starts;
+- 960 alternating LP/eigenvector seesaw starts;
 - 2,000 direct states plus 200 seesaw starts for the permutation-invariant triple-layer scalar inequality.
 
 No counterexample to the target conjecture was found. These are floating-point numerical experiments, not proofs.

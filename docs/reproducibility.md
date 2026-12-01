@@ -30,7 +30,7 @@ A recorded successful run is included in audit/test-run.txt. The 14-test suite i
   Direct sampling of the equivalent marginal-Hamiltonian operator inequality.
 - src/dual_witness_stress.py --samples 3000
   Direct feasibility stress test of the 16-variable witness LP.
-- src/search_general_weights.py --starts 32 --maxiter 60 --seed 20261220
+- src/search_general_weights.py --starts 64 --maxiter 80 --seed 20261223
   Alternating fixed-projector max-min LP and top-eigenvector update; heuristic, not a proof.
 - src/ideal_cut_sweep.py --samples 1000
   Diagnostic audit of the stronger downward-flow sufficient condition.

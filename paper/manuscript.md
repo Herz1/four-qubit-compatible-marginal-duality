@@ -212,7 +212,7 @@ All experiments below are reproducible from the scripts and fixed seeds in src/.
 | Proper nonempty subsets only | 50,000 | largest positive gap 6.49e-16 |
 | Marginal-Hamiltonian operator inequality | 30,000 | largest positive numerical residual 2.84e-14 |
 | Direct 16-variable dual-witness LP | 3,000 | no infeasible instance; minimum reported margin -0.0 |
-| Alternating max-min LP / eigenvector seesaw | 480 starts across all 15 Ky Fan indices | largest signed gap 2.55e-15; heuristic only |
+| Alternating max-min LP / eigenvector seesaw | 960 starts across all 15 Ky Fan indices | largest signed gap 2.67e-15; heuristic only |
 | Fractional-cover primal/dual checks | 60 | tau(h)-k within 3.6e-15; the LP dual optimizer was supported on the full-set constraint in these samples |
 | Boolean-lattice ideal / flow audit | 1,000 | one failure of the downward-flow sufficient condition; exact cover LP still feasible in that case |
 | Permutation-invariant triple-layer scalar inequality | 2,000 direct states + 200 seesaw starts | best value 3.0, attained at a product state; no violation found |
