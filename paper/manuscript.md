@@ -43,7 +43,7 @@ for every global state rho and every probability vector mu.
 For a Hermitian matrix X, let K_k(X) denote the sum of its k largest eigenvalues. Since both operators have trace one, majorization is equivalent to
 K_k(H_mu(rho)) <= K_k(T_mu), for k=1,...,15.
 
-The empty-set term is mu_empty I_16/16 on both sides and can be removed from any Ky Fan gap. The full-set term mu_[4] rho on the left and mu_[4]|0000><0000| on the right must be retained.
+The empty-set term is mu_empty I_16/16 on both sides and can be removed from any Ky Fan gap. The full-set term mu_[4] rho on the left and mu_[4]|0000><0000| on the right must be retained. Since each K_k is convex and H_mu is linear in rho, it suffices to verify the conjecture on pure global states: any mixed-state gap is bounded by the convex average of the pure-state gaps in a decomposition of rho.
 
 For a computational-basis string x in {0,1}^4, let Z(x) be the set of zero positions. The target is diagonal, with exact diagonal entry
 t_x(mu)=sum_{I subset Z(x)} mu_I 2^{-(4-|I|)}.
@@ -132,7 +132,7 @@ This equivalence converts a universal family of weight vectors into a single Ky 
 
 ### 4.1 The first Ky Fan inequality in every dimension
 
-The following argument works for n qubits, any reference pure state |q>, any probability measure mu on subsets, and any global state rho.
+The following argument works for n qubits with maximally mixed reference I/2, any probability measure mu on subsets, and any global state rho.
 
 For every subset I,
 ||rho_I tensor I_{I^c}/2^{n-|I|}||_infinity
