@@ -256,4 +256,4 @@ No full proof, certified counterexample, or peer-reviewed publication claim is m
 
 ---
 
-**Reproducibility:** run python tests/run_core_tests.py from the project root. Required packages are NumPy and SciPy. The raw source PDFs and the June 2026 research note are stored under sources/; download hashes are in sources/download_manifest.json.
+**Reproducibility:** run python tests/run_core_tests.py from the project root. Required packages are NumPy and SciPy. Canonical literature URLs and integrity hashes for the locally inspected source copies are listed in sources/README.md and sources/source_integrity.json. Third-party source PDFs are not redistributed in this repository.
