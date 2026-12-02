@@ -1,34 +1,22 @@
-# Precise problem statement
+# Precise target and current scope
 
-Let H=(C^2)^{tensor 4}. For a density operator rho on H and any subset I of [4], let rho_I=Tr_{I^c}(rho). Let mu=(mu_I)_{I subset [4]} be a probability vector on all 16 subsets.
+For n qudits and flat reference, define R_I(rho)=rho_I tensor I_{I^c}/d^(n-|I|), H_mu(rho)=sum_I mu_I R_I(rho), and T_mu=H_mu(|0^n><0^n|). Tensor factors retain their original site positions. The target is H_mu(rho) ≺ T_mu for every global density matrix and every nonnegative weight family.
 
-Define
-H_mu(rho)=sum_I mu_I rho_I tensor (I_2/2)^{tensor I^c},
-T_mu=sum_I mu_I (|0><0|)^{tensor I} tensor (I_2/2)^{tensor I^c},
-with tensor factors placed in their original qubit positions.
+Song–Chen Conjecture 2 also permits arbitrary common reference states. The unrestricted target remains unresolved in this repository.
 
-The target is lambda(H_mu(rho)) majorized by lambda(T_mu), for every rho and every mu. Equivalently, for k=1,...,15,
-K_k(H_mu(rho))<=K_k(T_mu), where K_k is the sum of the k largest eigenvalues.
+## Exact elementary reductions
 
-## Exact reductions
+1. Pure inputs suffice for a universal proof, by Ky Fan convexity.
+2. The empty-subset term is the same scalar identity on both sides.
+3. In a universal proof the full-subset term can be removed and restored: K_k(H+f rho) ≤ K_k(H)+f, while adding f|0^n><0^n| increases every nonzero target prefix by exactly f. A fixed-weight numerical gap must still include this term.
+4. Complementary reductions of a pure state have the same nonzero Schmidt spectrum.
+5. The aligned diagonal entry at bitstring x is sum_{I subset Z(x)} mu_I 2^-(n-|I|), where Z(x) denotes its zero positions.
+6. Endpoint inequalities k=1 and k=d^n-1 are elementary. They do not imply the interior prefixes.
 
-1. It suffices to consider pure rho: H_mu is linear in rho, each K_k is convex, and T_mu is independent of rho.
-2. The empty-subset term is mu_empty I/16 on both sides and can be removed without changing any Ky Fan gap.
-3. The full-subset term mu_[4] rho on the left and mu_[4]|0000><0000| on the right must be retained.
-4. For pure rho, rho_I and rho_Ic have identical nonzero Schmidt spectra.
-5. For bitstring x in {0,1}^4, let Z(x) be its zero positions. The target diagonal entry is exactly
-   t_x(mu)=sum_{I subset Z(x)} mu_I 2^{-(4-|I|)}.
+## Current analytic scope
 
-## Working reconstruction of the three matching groupings
+The paper proves arbitrary-subset flat alignment for graph-diagonal inputs in every integer dimension. Its weighted one-erasure results concern the W class, symmetric-subspace states, and specified four-qubit families, including number-conserving states and the A1 ≤ 17/10 pure-state region. A separate corollary covers all uniform subset layers on symmetric qubits.
 
-Let the three perfect matchings of K4 be
-M1={(12),(34)}, M2={(13),(24)}, M3={(14),(23)}.
-For each M={(a,b),(c,d)}, a working reconstruction is to let A_M consist of the four subsets that are unions of matched edges: empty, {a,b}, {c,d}, and [4]. Let B_M=H_mu(rho)-A_M, containing the other twelve terms. Apply Alhejji's 2025 Theorem 3.2 LP bound to s_k(A_M+B_M).
+One-erasure means retaining every site except one. Arbitrary one-erasure weights are not arbitrary weights on all subsets.
 
-The candidate reduction is
-min_M u_k(A_M,B_M)<=K_k(T_mu)
-for every pure rho, every 16-weight mu, and every k. This grouping reconstruction is inferred from the note's “three matching-groupings” wording and must be checked against source conventions; do not call it established until independently verified.
-
-## Genuine obstacle
-
-Majorization is not additive. A fixed grouping may overshoot even though the minimum over the three groupings stays below target. The universal minimum-over-matchings inequality is the remaining proof obligation.
+Earlier matching-grouping LP reconstructions were exploratory guesses about another note's conventions. They are not established reductions or prerequisites of the present proofs. The exact capped-witness/minimax equivalence is recorded in Appendix A, explicitly as standard duality.

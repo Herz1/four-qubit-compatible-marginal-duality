@@ -1,0 +1,165 @@
+\section{Verification, attribution, and remaining questions}\label{sec:audit}
+The analytic proofs above are the basis of the theorem claims.
+The repository includes three different forms of verification:
+\begin{enumerate}
+ \item exact finite arithmetic checks of graph-basis factorizations,
+ the active-set block identity, the Schur coefficient identities,
+ the GHZ obstruction below, and the polynomial certificate in
+ Theorem~\ref{thm:moment};
+ \item floating-point implementation checks against direct partial
+ traces, random complex inputs, arbitrary qubit reference bases,
+ and reference-entangled symmetric states;
+ \item historical exploratory searches for counterexamples to the
+ unrestricted conjecture.
+\end{enumerate}
+The first category checks identities on stated finite instances; it is
+not a formal verification of every analytic argument. The second and
+third categories cannot prove a universal inequality.
+
+The historical searches recorded at repository commit
+\texttt{583682b} include two 50,000-trial weight searches, a 960-run
+alternating state--projector search, and marginal-Hamiltonian searches.
+Their residuals were at floating-point roundoff, with no detected
+counterexample at the stated tolerances. They have material limitations:
+the 30,000-trial marginal-Hamiltonian raw file was overwritten, leaving
+only its progress summary; a later 10,000-trial file reports the maximum
+of three diagnostics rather than a single common gap; and a structured
+state selector in the old three-body search aliased some intended input
+families. These records are preserved as historical evidence and
+corrected in the data documentation. No significance level or coverage
+guarantee is inferred. Boundary convergence in alternating optimization
+can conceal difficult interior states.
+
+The most immediate unresolved target in the flat four-qubit setting is
+\[
+ \sum_{i=1}^4\rho_{-i}\otimes\id_i
+ \prec\diag(4,1,1,1,1,0,\ldots,0)
+\]
+for every pure input. Theorem~\ref{thm:moment}, Proposition~\ref{prop:Schmidt}, and
+Theorem~\ref{thm:parity} cover specified inputs, not their complement.
+The stronger sufficient inequality
+\[
+ \tr(B-\id)_+\le1,\qquad
+ B=\frac12\sum_{i=1}^4\sum_{\alpha=x,y,z}
+       \sigma_i^\alpha\rho\sigma_i^\alpha
+\]
+would imply the target by adding \(2\rho\). It is proved for the two-excitation sector, but not for arbitrary inputs.
+The combination of unrestricted inputs with arbitrary asymmetric
+subset weights remains unresolved. General qudit reference spectra
+are also outside the new arbitrary-dimensional theorems.
+
+\paragraph{Code and data availability.}
+The manuscript sources, exact certificate, curated tests, and numerical
+provenance records are publicly available at
+\url{https://github.com/Herz1/four-qubit-compatible-marginal-duality}.
+Version 0.2.0 identifies this working-paper release.
+
+\paragraph{Research integrity and contribution status.}
+This working paper was produced through AI-assisted mathematical
+derivation, programming, literature retrieval, and internal adversarial
+review. The public repository owner is identified by the handle
+\texttt{Herz1}; no institutional affiliation or human expert endorsement
+is asserted. Independent internal checks were performed by separate
+AI reasoning processes. They are not external peer review.
+The author handle records repository responsibility and is not a claim
+of independently verified human authorship of every derivation.
+The graph theorem uses classical alignment and stabilizer normal form;
+the uniform-layer theorem is a consequence of published cloning
+majorization and a recent loss--cloning decomposition.
+No claim is made to have solved the unrestricted conjecture, established
+priority over all literature, or met a university degree standard.
+
+\appendix
+\section{The standard finite witness duality}\label{app:dual}
+This appendix records a useful reformulation, not an independent
+resolution of the conjecture. Work with four qubits.
+For a rank-\(k\) projector \(P\) and a density matrix \(\rho\), set
+\[
+ d_I=\tr(P_I\rho_I),\qquad P_I=\tr_{I^c}P.
+\]
+The reset pairing is \(2^{|I|-4}d_I\).
+Index an aligned computational coordinate by its subset \(J\) of
+one positions. A simultaneous witness is a vector satisfying
+\begin{equation}\label{eq:witness}
+ 0\le z_J\le1,\qquad \sum_Jz_J=k,\qquad
+ \sum_{J\subseteq I^c}z_J\ge d_I\quad(I\subseteq[4]).
+\end{equation}
+Such a vector proves every weighted Ky Fan comparison for this
+\((\rho,P)\). Conversely, finite minimax expresses the comparison
+for every weight vector as a distribution over \(k\)-element aligned
+coordinate sets whose inclusion probabilities satisfy
+\eqref{eq:witness}. Their convex hull is the hypersimplex
+\(\{z:0\le z\le1,\ \sum_Jz_J=k\}\), which proves the converse.
+
+Put \(h(A)=d_{A^c}\) and minimize \(\sum_Jz_J\) under the caps and
+cover constraints \(\sum_{J\subseteq A}z_J\ge h(A)\).
+Because \(P\le\id\), \(0\le h(A)\le2^{|A|}\), so \(z_J=1\) is feasible.
+Moreover \(h([4])=\tr P=k\). The optimum \(\tau(h)\) is at least \(k\)
+and equals \(k\) precisely when \eqref{eq:witness} is feasible.
+Finite-dimensional linear-programming duality gives
+\[
+ \tau(h)=\max_{y_A\ge0}
+ \left\{\sum_Ah(A)y_A-
+ \sum_J\left(\sum_{A\supseteq J}y_A-1\right)_+\right\}.
+\]
+Define
+\[
+ M_y(\rho)=\sum_Ay_A\,\rho_{A^c}\otimes\id_A,\qquad
+ C(y)=\sum_J\left(\sum_{A\supseteq J}y_A-1\right)_+.
+\]
+The witness condition for every rank-\(k\) projector is exactly
+\[
+ K_k(M_y(\rho))\le k+C(y)\quad\text{for every }y\ge0.
+\]
+For an aligned input, \(M_y\) has diagonal entries
+\(\sum_{A\supseteq J}y_A\), so \(C(y)=\tr(M_y(\proj{0^4})-\id)_+\).
+This is the familiar positive-part majorization criterion and its
+finite minimax form.
+
+\paragraph{Normalization matters.}
+Maximize over \(0\le z_J\le1\), \(\sum_Jz_J=k\).
+For the implemented game on the fifteen nonempty retained subsets,
+the raw margin is
+\(\max_z\min_{I\ne\varnothing}
+ \{\sum_{J\subseteq I^c}z_J-d_I\}\). It has the same feasibility sign as the witness condition.
+Its numerical magnitude need not equal the value of a game over
+normalized subset weights. For the latter, each slack must be multiplied
+by \(2^{|I|-4}\); the resulting maximum minimum slack is the negative
+of the corresponding minimax violation value.
+The implementation tests this equality and distinguishes the two units.
+If the empty subset is included in the margin minimum, its permanently
+zero slack caps all feasible margins at zero. It is therefore excluded
+from that diagnostic, although its mass constraint remains enforced.
+Subset-bit indexing and tensor-basis indexing differ by bit reversal
+in the original implementation; the conversion is tested explicitly.
+
+\section{An exact obstruction to downward repair}\label{app:flow}
+Let
+\(\psi=(\ket{0000}+\ket{1111})/\sqrt2\),
+\(\rho=P=\proj{\psi}\), and \(k=1\).
+Then \(d_\varnothing=d_{[4]}=1\), while \(d_I=1/2\) for every other
+subset. The same values define \(h(A)=d_{A^c}\).
+Its Boolean M\"obius inverse
+\[
+ m(J)=\sum_{A\subseteq J}(-1)^{|J|-|A|}h(A)
+\]
+depends only on \(|J|\), taking the values
+\[
+ 1,\quad-\tfrac12,\quad\tfrac12,\quad-\tfrac12,\quad1
+ \qquad (|J|=0,1,2,3,4).
+\]
+Consider a proposed repair that moves nonnegative mass only from
+\(J\) to strict subsets \(K\subset J\). The mass of every upper ideal
+can only decrease under such moves. But the upper ideal
+\(\mathcal U=\{J:|J|\ge3\}\) initially has total mass
+\(4(-1/2)+1=-1\). It cannot become nonnegative.
+This disproves that repair construction for this physical input.
+
+It does not disprove witness feasibility: the vector
+\(z_\varnothing=1\), \(z_J=0\) otherwise, satisfies
+\eqref{eq:witness} exactly.
+Nor does the obstruction refute a general transport theorem.
+Principal down-set inequalities alone do not constitute all order
+inequalities on a Boolean poset; confusing them with the hypotheses
+of an order-coupling theorem was an error in the earlier exploratory
+note, corrected here.

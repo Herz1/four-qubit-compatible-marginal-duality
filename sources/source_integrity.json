@@ -1,10 +1,12 @@
 [
   {
-    "name": "alhejji_2026_kyfan.pdf",
+    "name": "alhejji_2026_kyfan_download_error.html",
     "bytes": 3038,
     "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
     "magic": "3c21444f4354595045206874",
-    "looks_pdf": false
+    "looks_pdf": false,
+    "original_download_name": "alhejji_2026_kyfan.pdf",
+    "status": "Failed HTML download; excluded as mathematical evidence."
   },
   {
     "name": "alhejji_kelson_packer_2026.pdf",

@@ -1,12 +1,11 @@
-# Literature sources
+# Source provenance
 
-The following sources were downloaded locally for inspection. Source PDFs are not redistributed in the public repository; use the canonical links below.
+Canonical source URLs, versions, theorem references, and publication metadata are listed in paper/references.bib and docs/prior-art-audit.md.
 
-- Song and Chen (2026), arXiv:2603.25410: https://arxiv.org/abs/2603.25410
-- Alhejji (2025), arXiv:2410.18254v3: https://arxiv.org/abs/2410.18254
-- Alhejji and Knill (2024), arXiv:2307.06894v3: https://arxiv.org/abs/2307.06894
-- Alhejji and Kelson-Packer (2026), arXiv:2607.07913: https://arxiv.org/abs/2607.07913
-- Mazziotti (2026), arXiv:2611.18503: https://arxiv.org/abs/2611.18503
-- Zhang (20 June 2026), n=4 uniform-weight note: https://yuxuanzhang1995.github.io/agentic-research/songchen-n4/
+Downloaded third-party PDFs and HTML pages are excluded from Git. The source_integrity.json manifest records the locally inspected historical downloads; it is not an assertion that every file was a valid paper.
 
-Integrity hashes for the local downloaded copies are in source_integrity.json. One Springer direct-PDF URL returned an HTML error page; it was renamed with an .html extension. The valid LP paper PDF is alhejji_kyfan_lp_2024.pdf.
+One failed retrieval originally named as a PDF returned an HTML error page. It is now labelled alhejji_2026_kyfan_download_error.html, with its original download name and failure status retained in the manifest.
+
+The cited Steve11ex working manuscript was inspected through the GitHub connector at source blob d80bef5a6133c185c1472c4dd2caf55947fb3769. The Zhang source is a public AI-assisted note. Neither is represented as a refereed journal article.
+
+The latest uniform-layer derivation uses Ahmed et al. arXiv:2609.39747v3 and Lieb–Solovej arXiv:1506.07633. Their known ingredients are explicitly credited.

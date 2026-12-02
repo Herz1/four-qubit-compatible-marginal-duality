@@ -56,3 +56,9 @@ Eliminating u gives the compact piecewise-linear expression
 tau(h)=max_{y>=0} [ sum_A y_A h(A) - sum_J (sum_{A superset J}y_A-1)_+ ].
 
 Thus the full conjecture for fixed (rho,P,k) is equivalent to tau(h)=k. A value greater than k gives a dual obstruction; equality gives a fractional-cover certificate. The implementation is in src/cover_dual.py.
+
+## Margin units and current status
+
+The implemented weight game uses the 15 nonempty retained subsets. To compare its value with a maximum-minimum witness slack, multiply each subset slack by 2^(|I|-4); the normalized margin is the negative game value. Raw and normalized margins have the same feasibility sign but need not have equal magnitudes. The empty subset gives a permanently zero slack and is excluded from this diagnostic minimum, while total mass remains fixed at k.
+
+The LP equivalence is standard finite minimax and hypersimplex duality. It is not an independent resolution of the conjecture. See Appendix A of the current paper for the complete converse and normalization.

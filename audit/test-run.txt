@@ -1,21 +1,64 @@
-Core regression suite on the local Windows machine
-Python 3.11
-NumPy 2.2.6
-SciPy HiGHS LP backend
-
+Spin alignment release verification
+UTC: 2026-12-02T04:43:05.505531+00:00
+Source identifier: staged Git tree 121d2441f63ddf1500716ebcbb03df1a9ad51e30
+Python: 3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]
+Platform: Windows-10-10.0.22621-SP0
+numpy: 2.2.6
+scipy: 1.15.3
+Source SHA256: b1f637965beca372f2850e69fbae904482872ce73a8b330fee37897db7060dd4
+Source files hashed: 54
+COMMAND: python tests/run_core_tests.py
 PASS test_all_16_reset_maps_against_direct_contraction
 PASS test_empty_and_full_masks
 PASS test_targets_are_probability_vectors
-PASS test_pair_target_formula_for_all_basis_strings
 PASS test_complementary_pair_spectra_for_pure_states
+PASS test_pair_target_formula_for_all_basis_strings
 PASS test_lp_matches_simplex_grid_lower_bound
 PASS test_primal_dual_zero_sum_game_certificate
-PASS test_small_dual_witness_matches_full_zero_sum_game
+PASS test_infeasible_synthetic_moments_detect_sign_and_scaling
+PASS test_normalized_witness_equals_negative_weight_game
+PASS test_subset_mask_and_tensor_basis_conventions
 PASS test_boolean_lattice_cover_primal_dual
 PASS test_joint_swap_distribution_is_nonnegative_and_inverts_moments
 PASS test_disjoint_support_majorization_numerically
 PASS test_universal_endpoint_kyfan_inequalities_k1_and_k15
-PASS test_product_inputs_have_exactly_aligned_spectrum
 PASS test_fully_separable_mixtures_satisfy_majorization
-
-ALL CORE TESTS PASSED
+PASS test_product_inputs_have_exactly_aligned_spectrum
+PASS test_all_64_four_qubit_graphs_and_16_resets_exactly
+PASS test_composite_dimension_uses_group_image_not_field_rank
+PASS test_exact_sorting_witness_all_four_qubit_graphs_and_ranks
+PASS test_qutrit_mixed_graph_diagonal_exact_witness
+PASS test_ghz_downward_flow_obstruction_exact
+PASS test_w_active_block_identity_exact_rational
+PASS test_w_subspace_with_entangled_reference
+PASS test_weighted_w_class_arbitrary_reference_bases
+PASS test_symmetric_inputs_all_dimensions_with_reference
+PASS test_symmetric_kraus_gram_standard_branch_contraction
+PASS test_uniform_qubit_layers_with_entangled_reference
+PASS test_qubit_pair_magic_basis_map_identity
+PASS test_rational_scalar_certificate
+PASS test_spin_flip_compression_and_purity_identities
+PASS test_exact_schur_layer_coefficients_and_multiplicities
+PASS test_number_conserving_weighted_arbitrary_reference_states
+PASS test_two_excitation_pauli_blocks_and_matching_bounds
+PASS test_parity_blocks_spin_flip_and_branch_bounds
+PASS test_parity_reference_assistance_weights_and_heterogeneous_states
+ALL CORE TESTS PASSED (35 tests; 8.199 s)
+EXIT CODE: 0
+COMMAND: python scripts/check_artifacts.py
+VALID data\flow_counterexample_audit.json
+VALID data\ideal_cut_sweep.json
+VALID data\lp_seesaw_summary.json
+VALID data\marginal_hamiltonian_30k_summary.json
+VALID data\marginal_hamiltonian_sweep.json
+VALID data\mobius_capped_witness_sweep.json
+VALID data\moment_certificate.json
+VALID data\proper_subset_sweep.json
+VALID data\random_sweep_summary.json
+VALID data\results_summary.json
+VALID data\stronger_operator_bound_counterexample.json
+VALID data\triple_layer_sweep.json
+VALID sources\source_integrity.json
+VALID audit\pdf-review.json
+EXIT CODE: 0
+OVERALL: PASS

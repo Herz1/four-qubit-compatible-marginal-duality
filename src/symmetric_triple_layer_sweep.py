@@ -72,28 +72,28 @@ def run(samples=2000,starts=200,maxiter=100):
  ch=MarginalReset(4);best=(-1,None);start=time.time();rows=[]
  # First pure random and structured states.
  for s in range(samples):
-  if s%3==0:psi,stype=structured_state(s)
+  if s%3==0:psi,stype=structured_state(s//3)
   else:psi,stype=random_state(),"haar"
   f,ev,U,active=positive_trace(build_operator(psi,ch))
   if f>best[0]:best=(f,{"kind":"direct","sample":s,"state_type":stype,"psi_real":psi.real.tolist(),"psi_imag":psi.imag.tolist(),"eigenvalues":ev.tolist()})
   if f>3+1e-8:
-   (OUT/"triple_layer_counterexample.json").write_text(json.dumps(best[1],indent=2)+"\\n",encoding="utf8")
+   (OUT/"triple_layer_counterexample.json").write_text(json.dumps(best[1],indent=2)+"\n",encoding="utf8")
    print(json.dumps({"COUNTEREXAMPLE":True,"value":f,"sample":s}),flush=True);return
   if (s+1)%500==0:print(json.dumps({"direct_samples":s+1,"best":best[0],"elapsed_s":round(time.time()-start,2)}),flush=True)
  # Then seesaw starts.
  for s in range(starts):
-  if s%4==0:psi,stype=structured_state(s)
+  if s%4==0:psi,stype=structured_state(s//4)
   else:psi,stype=random_state(),"haar"
   psi,f,hist=seesaw(psi,ch,maxiter=maxiter)
   if f>best[0]:
    W=build_operator(psi,ch);ev=np.linalg.eigvalsh(W)
    best=(f,{"kind":"seesaw","sample":s,"state_type":stype,"psi_real":psi.real.tolist(),"psi_imag":psi.imag.tolist(),"eigenvalues":ev.tolist(),"history":hist})
   if f>3+1e-8:
-   (OUT/"triple_layer_counterexample.json").write_text(json.dumps(best[1],indent=2)+"\\n",encoding="utf8")
+   (OUT/"triple_layer_counterexample.json").write_text(json.dumps(best[1],indent=2)+"\n",encoding="utf8")
    print(json.dumps({"COUNTEREXAMPLE":True,"value":f,"sample":s}),flush=True);return
   if (s+1)%25==0:print(json.dumps({"seesaw_starts":s+1,"best":best[0],"elapsed_s":round(time.time()-start,2)}),flush=True)
  summary={"direct_samples":samples,"seesaw_starts":starts,"maxiter":maxiter,"best_value":best[0],"gap_to_3":best[0]-3,"best":best[1],"seed":20261221,"elapsed_s":round(time.time()-start,2)}
- (OUT/"triple_layer_sweep.json").write_text(json.dumps(summary,indent=2)+"\\n",encoding="utf8")
+ (OUT/"triple_layer_sweep.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
  print(json.dumps({k:v for k,v in summary.items() if k!="best"},indent=2),flush=True)
 
 if __name__=="__main__":

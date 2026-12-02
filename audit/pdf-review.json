@@ -1,0 +1,125 @@
+{
+  "pdf": "paper/main.pdf",
+  "sha256": "1628892ea9d0bc5aaef7b325e3bd9070c92603b764575172654a2a7de1b783d2",
+  "pages": 18,
+  "render_dpi": 120,
+  "page_metrics": [
+    {
+      "page": 1,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2966
+    },
+    {
+      "page": 2,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2719
+    },
+    {
+      "page": 3,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2754
+    },
+    {
+      "page": 4,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2155
+    },
+    {
+      "page": 5,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2747
+    },
+    {
+      "page": 6,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2944
+    },
+    {
+      "page": 7,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2044
+    },
+    {
+      "page": 8,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2882
+    },
+    {
+      "page": 9,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2063
+    },
+    {
+      "page": 10,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 1851
+    },
+    {
+      "page": 11,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2419
+    },
+    {
+      "page": 12,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2234
+    },
+    {
+      "page": 13,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2798
+    },
+    {
+      "page": 14,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2435
+    },
+    {
+      "page": 15,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 3364
+    },
+    {
+      "page": 16,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2772
+    },
+    {
+      "page": 17,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 2873
+    },
+    {
+      "page": 18,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "text_characters": 1203
+    }
+  ],
+  "visual_review": "completed: every final page 1-18 inspected at 120 dpi through Remote Desktop Commander",
+  "reviewed_utc": "2026-12-02T04:43:04.212163+00:00",
+  "checks": {
+    "title_present": true,
+    "all_pages_nonempty": true,
+    "tex_box_warnings": 0,
+    "undefined_reference_warnings": 0,
+    "observed_clipping_or_overlap": false
+  }
+}

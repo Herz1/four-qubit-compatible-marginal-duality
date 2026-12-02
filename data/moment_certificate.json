@@ -1,0 +1,61 @@
+{
+  "threshold": "17/10",
+  "split": "9/10",
+  "arithmetic": "fractions.Fraction",
+  "low_interval_margins": [
+    "1101/5500",
+    "177/1000",
+    "3089/4500"
+  ],
+  "high_interval_polynomials": [
+    {
+      "k": 2,
+      "scaled_polynomial_coefficients": [
+        "37",
+        "-910",
+        "10250",
+        "11000",
+        "2200"
+      ],
+      "positive_quadratic_coefficients": [
+        "37",
+        "-910",
+        "9150"
+      ],
+      "discriminant": "-526100"
+    },
+    {
+      "k": 3,
+      "scaled_polynomial_coefficients": [
+        "14",
+        "80",
+        "1275",
+        "900",
+        "150"
+      ],
+      "positive_quadratic_coefficients": [
+        "14",
+        "80",
+        "1185"
+      ],
+      "discriminant": "-59960"
+    },
+    {
+      "k": 4,
+      "scaled_polynomial_coefficients": [
+        "763",
+        "3070",
+        "12970",
+        "7800",
+        "1200"
+      ],
+      "positive_quadratic_coefficients": [
+        "763",
+        "3070",
+        "12190"
+      ],
+      "discriminant": "-27778980"
+    }
+  ],
+  "status": "verified exact identities"
+}

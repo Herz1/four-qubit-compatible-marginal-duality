@@ -21,7 +21,7 @@ This expresses the Möbius coefficients as partial-swap correlations. The six co
 The next analytic task is to characterize which negative Möbius coefficients can occur for a pure four-qubit rho and a rank-k projector P, and whether a correction to the zeta majorant can always be chosen with 0<=z_J<=1 and total mass k.
 
 
-## Joint swap-outcome distribution
+## Joint swap-outcome measure
 
 The commuting local swaps admit joint spectral projectors
 Pi_K=product_{i in K}(I-F_i)/2 product_{i notin K}(I+F_i)/2,
@@ -35,4 +35,4 @@ p_K=2^(-4) sum_I (-1)^{|I intersect K|} d_I.
 The Möbius coefficients are therefore
 m_J=2^{|J|} sum_{K superset J} (-1)^{|K|-|J|} p_K.
 
-This isolates the compatibility information in a nonnegative 16-point distribution p_K. The remaining challenge is to transform p into a capped fractional cover z (0<=z_J<=1, sum z=k) whose zeta transform dominates the parity moments h(A). The three perfect matchings of the six two-element sets are natural candidates for the required redistribution of the six order-two sectors.
+This isolates the compatibility information in a nonnegative 16-point measure p_K of total mass k (a probability distribution only after division by k). The remaining challenge is to transform p into a capped fractional cover z (0<=z_J<=1, sum z=k) whose zeta transform dominates the parity moments h(A). The three perfect matchings of the six two-element sets are natural candidates for the required redistribution of the six order-two sectors.

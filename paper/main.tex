@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={Constructive Spin Alignment for Structured Entangled States},
+ pdfauthor={Herz1},pdfsubject={AI-assisted working paper, version 0.2.0}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{I}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\title{Constructive Spin Alignment\\for Structured Entangled States}
+\author{\texttt{Herz1}\\{\small Independent research record}}
+\date{2 December 2026 \quad Working paper, version 0.2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+The compatible-marginal spin-alignment conjecture compares a weighted sum of
+reduced density matrices with an aligned product-state reference. We prove
+alignment for graph-diagonal inputs in every number of sites and every
+integer local dimension at maximally mixed reference, with an explicit
+coordinate-compression witness. For qubits, this includes all stabilizer
+states. We prove arbitrary weighted one-site-erasure alignment for
+symmetric-subspace inputs in every local dimension at flat reference.
+For qubits, arbitrary site-dependent reference states are allowed for
+both the vacuum--single-excitation and symmetric-subspace classes.
+A loss--cloning decomposition also gives all uniform subset layers on
+symmetric qubit inputs. These results extend to local-unitary images
+and convex mixtures. Finally, for the four-qubit
+uniform three-body layer, we prove alignment when a pure input has total
+one-body Bloch length squared at most \(17/10\), improving a previously
+reported \(4/5\) sufficient condition. Its scalar estimates have exact
+polynomial certificates. We also prove a two-versus-two Schmidt
+criterion and a matching-sensitive bound for every two-excitation input.
+Combining a polar-block estimate with a complementary second-moment
+bound proves alignment for all parity-preserving four-qubit states,
+including arbitrary one-site-erasure weights, site-dependent qubit
+references, and a noiseless reference system.
+An exact obstruction to a downward-flow construction is recorded.
+The unrestricted four-qubit conjecture remains unresolved. Analytic
+proofs, exact finite checks, and floating-point evidence are distinguished.
+\end{abstract}
+
+\section{Introduction and scope}
+For a density matrix \(\rho\) on \((\C^d)^{\otimes n}\), put
+\(\rho_I=\tr_{I^c}\rho\), with \(\rho_\varnothing=1\).
+Tensor factors always occupy their original sites. At maximally mixed
+reference define
+\begin{equation}\label{eq:H}
+ R_I(\rho)=\rho_I\otimes\frac{\id_{I^c}}{d^{|I^c|}},\qquad
+ H_\mu(\rho)=\sum_{I\subseteq[n]}\mu_I R_I(\rho),\qquad
+ T_\mu=H_\mu(\proj{0^n}),
+\end{equation}
+where \(\mu_I\ge0\); normalization is optional by homogeneity.
+For Hermitian \(A\), \(K_k(A)\) is the sum of its \(k\) largest eigenvalues,
+and \(K_0(A)=0\). Write \(A\prec B\) when all such prefixes are bounded
+by those of \(B\), with equal traces. Zero padding is understood when
+dimensions differ.
+
+Song and Chen's compatible-marginal conjecture asks for this relation
+with arbitrary common reference state, number of sites, local dimension,
+and subset weights \cite{SC}. Their unrestricted counterexample uses
+incompatible marginals and does not settle the compatible question.
+Classical alignment \cite[Proposition IV.5]{AK} and important two-summand
+results \cite{Alhejji} are known. Recent work still treats exact
+depolarizing-output majorization as a conjecture and proves an approximate
+substitute \cite{SWTF}.
+
+Two public working notes inform the four-qubit boundary. Zhang's note
+discusses uniform weights without explicitly specifying their support
+\cite{Zhang}. The Steve11ex manuscript proves all three-qubit subset
+weights and the uniform six-pair four-qubit layer for arbitrary common
+qubit reference \cite{Steve}. It reduces the remaining four-qubit case with
+permutation-invariant subset weights to a three-body inequality and proves that inequality
+for biseparable inputs and for pure inputs with total one-body Bloch
+length squared at most \(4/5\). These are attributed prior results.
+
+Our main results concern graph-diagonal inputs
+(Theorem~\ref{thm:graph}), one-site erasures of the vacuum--single-excitation
+class (Theorem~\ref{thm:W}) and symmetric-subspace inputs
+(Theorem~\ref{thm:symmetric}), all uniform subset layers on symmetric
+qubit inputs (Theorem~\ref{thm:uniform}), and an enlarged four-qubit region
+(Theorem~\ref{thm:moment}), and all parity-preserving four-qubit inputs
+(Theorem~\ref{thm:parity}). They establish specified entangled families,
+not the unrestricted conjecture. Classical compression, graph-state
+normal form, and Hermitian-block majorization are established ingredients,
+explicitly credited below. The combinations and quantitative estimates
+here were derived during this research session; literature searches do
+not establish a priority claim.
+
+\section{Spectral tools and elementary reductions}\label{sec:tools}
+The variational principle
+\[
+ K_k(A)=\max_{\substack{P=P^*=P^2\\\tr P=k}}\tr(PA)
+\]
+gives convexity, positive homogeneity, and subadditivity.
+Pinching is an average of unitary conjugations, so decreases every
+\(K_k\). Direct sums preserve majorization. For \(A\ge0\),
+\begin{equation}\label{eq:positive-part}
+ \tr(A-t\id)_+=\max_{0\le k\le D}\{K_k(A)-kt\},\qquad t\ge0.
+\end{equation}
+
+\begin{lemma}[Two block inequalities]\label{lem:blocks}
+For \(A,B\ge0\), \(A\oplus B\prec(A+B)\oplus0\).
+If \(M=\begin{pmatrix}A&X\\X&B\end{pmatrix}\ge0\) and \(X=X^*\), then
+\(M\prec(A+B)\oplus0\).
+\end{lemma}
+\begin{proof}
+The Gram matrix
+\(\begin{pmatrix}A&A^{1/2}B^{1/2}\\B^{1/2}A^{1/2}&B\end{pmatrix}\)
+has the nonzero eigenvalues of \(A+B\); pinch its diagonal blocks.
+
+The second assertion is the two-block Hermitian-block theorem
+\cite[Theorem 2.2]{BLL}. Conjugate \(M\) by
+\(2^{-1/2}\begin{pmatrix}-i\id&i\id\\\id&\id\end{pmatrix}\).
+Both diagonal blocks of the resulting positive matrix \(N\) are
+\((A+B)/2\). Split the columns of \(N^{1/2}\) into \(Y_1,Y_2\).
+Then \(N=Y_1Y_1^*+Y_2Y_2^*\), and each summand has the nonzero
+eigenvalues of \(Y_j^*Y_j=(A+B)/2\).
+Ky Fan subadditivity proves the assertion.
+\end{proof}
+
+\begin{lemma}[Empty and full retained subsets]\label{lem:full}
+At flat reference the empty-subset term is a common scalar identity.
+In a universal proof, the full-subset term can also be removed and
+restored.
+\end{lemma}
+\begin{proof}
+For coefficient \(f\), \(K_k(H_{\rm proper}+f\rho)\le
+K_k(H_{\rm proper})+f\) for \(k\ge1\).
+The all-zero coordinate is a maximum of every aligned term, so
+\(K_k(T_{\rm proper}+f\proj{0^n})=K_k(T_{\rm proper})+f\).
+A fixed-weight numerical gap must still include its full-subset term.
+\end{proof}
+
+Pure product inputs have the aligned spectrum by local-unitary covariance,
+and convexity gives fully separable inputs. The indices \(k=1\) and
+\(k=d^n-1\) hold for every input, respectively from
+\(\|R_I(\rho)\|_\infty\le d^{-|I^c|}\) and
+\(H_\mu(\rho)\ge\mu_\varnothing\id/d^n\).
+These are elementary boundary cases.
+
+\section{Graph-diagonal states and explicit witnesses}\label{sec:graph}
+Fix \(d\ge2\), \(\omega=e^{2\pi i/d}\), and a symmetric zero-diagonal
+matrix \(\Gamma\) over \(\Z_d\).
+Use \(X\ket{x}=\ket{x+1}\) and \(Z\ket{x}=\omega^x\ket{x}\).
+Set
+\[
+ \ket{\Gamma}=d^{-n/2}\sum_{x\in\Z_d^n}
+ \omega^{\sum_{i<j}\Gamma_{ij}x_ix_j}\ket{x},\qquad
+ \ket{\Gamma_v}=Z^v\ket{\Gamma}.
+\]
+These \(d^n\) vectors form an orthonormal graph basis.
+Graph-diagonal means diagonal in one such fixed basis.
+
+\begin{theorem}[Graph-diagonal alignment]\label{thm:graph}
+For every \(n,d\), all nonnegative subset weights, and every graph-diagonal
+\(\rho\), \(H_\mu(\rho)\prec T_\mu\).
+The conclusion extends to local-unitary images and their convex mixtures,
+allowing different graphs and local unitaries in different components.
+For qubits this includes every pure stabilizer state and mixtures of its
+arbitrary local-unitary images.
+\end{theorem}
+
+\begin{lemma}[Common graph-basis factorization]\label{lem:graph-factor}
+Let \(A=I^c\) and \(B_I=\im(\Gamma_{I,A}:\Z_d^A\to\Z_d^I)\).
+In the graph basis the reset of \(\proj{\Gamma}\) has diagonal
+\(u_{B_I}(x_I)d^{-|A|}\), where
+\(u_{B_I}(b)=\mathbf1_{b\in B_I}/|B_I|\).
+For input label distribution \(p\), the retained distribution is
+\(p_I*u_{B_I}\).
+\end{lemma}
+\begin{proof}
+Erasure is the Weyl twirl
+\[
+ R_I(\rho)=d^{-2|A|}\sum_{a,b\in\Z_d^A}
+ X^aZ^b\rho Z^{-b}X^{-a}.
+\]
+Up to phase, \(X^aZ^b\ket{\Gamma_v}\) has label \(v+b-\Gamma a\).
+The retained label is uniform on a translate of \(B_I\), since a finite
+group homomorphism has equal-size fibers. Conditional on \(a,v\),
+the independent uniform \(b_A\) makes the erased label coordinates
+uniform, independently of the retained label. Average over \(v\).
+This is a finite-group argument, valid also for composite \(d\).
+\end{proof}
+
+\begin{lemma}[Classical compression]\label{lem:classical}
+For arbitrary classical probability vectors \(p_I\),
+\[
+ \sum_I\mu_I p_I\otimes u_{I^c}
+ \prec \sum_I\mu_I\delta_{0_I}\otimes u_{I^c},
+\]
+where \(u\) is uniform. No compatibility among the \(p_I\) is required.
+\end{lemma}
+\begin{proof}
+This is the flat case of \cite[Proposition IV.5]{AK}.
+At coordinate \(i\), leave exactly the terms with \(i\notin I\)
+unchanged. In every term with \(i\in I\), collapse a fiber
+\((a_0,\ldots,a_{d-1})\) to \((\sum_j a_j,0,\ldots,0)\).
+A fiber of the weighted sum changes from
+\((c+a_0,\ldots,c+a_{d-1})\) to
+\((c+\sum_j a_j,c,\ldots,c)\), which majorizes it.
+Take direct sums and repeat over all coordinates.
+Each retained distribution ends at zero while erased coordinates stay
+uniform.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Lemma~\ref{lem:graph-factor} puts every term into the common classical
+form of Lemma~\ref{lem:classical}. Local-unitary covariance of flat resets
+and Ky Fan convexity give the extensions.
+Every pure qubit stabilizer is locally Clifford equivalent to a graph
+state \cite[Theorem 1]{VDD}. No composite-dimensional stabilizer
+normal-form assertion is used.
+\end{proof}
+
+\begin{proposition}[A constructive simultaneous witness]\label{prop:sorting}
+Let \(\rho\) be graph-diagonal in the chosen basis
+\(\{\ket{\Gamma_x}\}\), let \(0\le P\le\id\), \(\tr P=k\), and put
+\(v_x=\bra{\Gamma_x}P\ket{\Gamma_x}\).
+Sweep coordinates once, sorting each \(d\)-entry fiber in decreasing
+order with its maximum at coordinate value zero. The final vector \(z\)
+satisfies
+\begin{equation}\label{eq:sort-witness}
+ 0\le z_x\le1,\quad\sum_xz_x=k,\qquad
+ \sum_{x:x_I=0}z_x\ge d^{|I^c|}\tr(P R_I(\rho))
+ \quad\text{for every }I.
+\end{equation}
+For qubits the sweep uses \(n2^{n-1}\) comparisons once \(v\) is supplied.
+\end{proposition}
+\begin{proof}
+Simultaneously perform the classical compression on each reset vector.
+For a retained-coordinate fiber,
+\(\max_jv_j\sum_ja_j\ge\sum_jv_ja_j\); for a constant erased-coordinate
+fiber the pairing is unchanged. The pairing with every term therefore
+increases to \(d^{-|I^c|}\sum_{x:x_I=0}z_x\).
+Permutations preserve caps and mass.
+The cost does not include computing a dense graph-basis diagonal.
+\end{proof}
+
+\begin{remark}
+For \(d=4,n=2,\Gamma_{12}=2\), erasing site one gives eight equally likely
+labels: the second coordinate is even and the first arbitrary.
+A field-rank formula over \(\Z_4\) would be inappropriate.
+Continuous weighted-phase graph states are also outside this theorem.
+\end{remark}
+
+\section{The vacuum--single-excitation class}\label{sec:W}
+Let \(e_0=\ket{0^n}\), let \(e_i\) have one excitation at site \(i\), and
+put \(\mathcal V_n=\operatorname{span}\{e_0,e_1,\ldots,e_n\}\).
+Let \(\mathcal C_W\) be the convex hull of local-unitary images of pure
+states in \(\mathcal V_n\). This includes the usual \(W\)-type canonical
+forms \cite{KT}.
+
+\begin{theorem}[Weighted one-site erasures]\label{thm:W}
+Let \(\rho\in\mathcal C_W\), \(w_i\ge0\), and let \(Q_i\) be arbitrary
+qubit states with eigenvalues \(\alpha_i\ge\beta_i\).
+Choose a maximal rank-one eigenprojection \(P_i\) of each \(Q_i\).
+Then
+\begin{equation}\label{eq:W-main}
+ \sum_iw_i\,\rho_{-i}\otimes Q_i
+ \prec \sum_iw_i\left(\bigotimes_{j\ne i}P_j\right)\otimes Q_i.
+\end{equation}
+The target spectrum is
+\[
+ \left(\sum_iw_i\alpha_i,\ w_1\beta_1,\ldots,w_n\beta_n,\
+ 0^{[\,2^n-n-1\,]}\right),
+\]
+sorting the middle entries. The case \(n=1\) is immediate.
+\end{theorem}
+
+Define \(F_A(\rho)=\sum_{i\in A}\rho_{-i}\otimes\id_i\), \(m=|A|\).
+Its aligned target has spectrum \((m,1^{[m]},0,\ldots)\).
+
+\begin{lemma}[An arbitrary active set]\label{lem:active}
+For nonempty \(A\) and pure \(\rho=\proj{\psi}\), \(\psi\in\mathcal V_n\),
+one has \(F_A(\rho)\prec F_A(\proj{0^n})\).
+Passive amplitudes outside \(A\) are allowed.
+\end{lemma}
+\begin{proof}
+A global phase and local diagonal unitaries make
+\(\psi=c e_0+\sum_i a_i e_i\), with \(c,a_i\ge0\) and
+\(c^2+\sum_i a_i^2=1\). Work on \(K=\mathcal V_n\) and the
+two-excitation space. Let \(\Omega\) project onto
+\(\operatorname{span}\{e_i:i\in A\}\) in \(K\).
+Set \(q=\bra{\psi}\Omega\ket{\psi}\), \(P_0=\proj{e_0}\), and
+\(D=\diag(0,a_1^2,\ldots,a_n^2)\). Define
+\[
+ L_{\{i,j\},i}=a_j,\quad L_{\{i,j\},j}=a_i,\quad
+ L_{\{i,j\},\ell}=0\ (\ell\notin\{i,j\}),\qquad E=(0,L).
+\]
+For \(p=\sum_i a_i^2\), \(a=(a_i)_i\),
+\begin{equation}\label{eq:Lgram}
+ E^*E=0\oplus(p\id-2\diag(a_i^2)+aa^*).
+\end{equation}
+The four Kraus vectors for erasing site \(i\) are
+\[
+ c e_0+\sum_{j\ne i}a_j e_j,\quad
+ c e_i+\sum_{j\ne i}a_j e_{\{i,j\}},\quad
+ a_i e_0,\quad a_i e_i.
+\]
+Summing their outer products gives
+\begin{equation}\label{eq:active-block}
+ F_A(\rho)=\begin{pmatrix}A_0&cX\\cX^*&X^*X\end{pmatrix}\oplus0,\quad
+ X=\Omega E^*,
+\end{equation}
+where
+\(A_0=m\rho-\Omega\rho-\rho\Omega+2\Omega D+c^2\Omega+qP_0\).
+Here \(X^*X=E\Omega E^*\) uses \(\Omega^2=\Omega\).
+
+Put \(R=XX^*=\Omega E^*E\Omega\). Pad the two spaces to equal dimensions
+and extend the polar decomposition \(X=R^{1/2}U\) to a unitary.
+A block unitary conjugation gives, up to zero eigenvalues,
+\(\begin{pmatrix}A_0&cR^{1/2}\\cR^{1/2}&R\end{pmatrix}\).
+Lemma~\ref{lem:blocks} therefore bounds \(F_A(\rho)\) by
+\((A_0+R)\oplus0\).
+Using \eqref{eq:Lgram} and \(c^2+p=1\),
+\[
+ A_0+R=(m-1)\rho+B_0,\quad
+ B_0=\Omega+vv^*+qP_0,\quad v=(\id-\Omega)\psi.
+\]
+The last two terms have range orthogonal to \(\Omega\) and total trace
+\(\|v\|^2+q=1\). Thus \(0\le B_0\le\id\), \(\tr B_0=m+1\).
+For \(k\ge1\),
+\[
+ K_k(A_0+R)\le m-1+\min(k,m+1)=\min(m+k-1,2m),
+\]
+the exact target prefix. Padding covers all small or deficient ranks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:W}]
+For identity background order \(w_1\ge\cdots\ge w_n\ge w_{n+1}=0\).
+With \(A_m=\{1,\ldots,m\}\),
+\[
+ \sum_iw_i\rho_{-i}\otimes\id_i
+ =\sum_m(w_m-w_{m+1})F_{A_m}(\rho).
+\]
+All aligned targets maximize their prefixes in the common order
+\(e_0,e_1,\ldots,e_n\), then other basis states.
+Their inequalities add with the exact target
+\((t,w_1,\ldots,w_n,0,\ldots)\), \(t=\sum_iw_i\).
+Covariance and convexity extend this to \(\mathcal C_W\).
+
+For general references use the flat-plus-rank-one argument already
+used in the three-qubit setting in \cite{Steve}.
+Write \(Q_i=\beta_i\id+(\alpha_i-\beta_i)P_i\).
+Apply the flat result with weights \(w_i\beta_i\).
+The remainder is positive semidefinite of trace
+\(g=\sum_iw_i(\alpha_i-\beta_i)\), hence is majorized by
+\(g\bigotimes_iP_i\).
+Its aligned rank-one term lies at the maximum of the flat target;
+adding prefixes proves the result. The input's canonical local basis
+need not diagonalize the \(Q_i\).
+\end{proof}
+
+Every local invertible filter of a \(W\) state lies in the stated class:
+choose each local filtered zero vector as a basis zero.
+The filtered one vector is a zero--one combination, and each original
+term contains only one such vector. Limits and mixtures are included.
+The theorem concerns retained subsets of size \(n-1\), not arbitrary
+subset weights for all \(W\)-type inputs.
+
+\input{symmetric.tex}
+\input{uniform_layers.tex}
+\input{four_qubit.tex}
+\input{number_conserving.tex}
+\input{parity.tex}
+\input{audit_and_appendices.tex}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

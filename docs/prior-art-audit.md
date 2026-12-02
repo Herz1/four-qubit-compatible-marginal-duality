@@ -1,36 +1,23 @@
-# Prior-art audit: Steve11ex/compatible-spin-alignment
+# Prior-art and contribution audit
 
-Checked 2 December 2026. Public repository:
-https://github.com/Steve11ex/compatible-spin-alignment
+Checked on 2 December 2026 against the cited primary manuscripts and publisher records. This bounded search does not establish priority. Full bibliographic metadata appear in paper/references.bib.
 
-Paper title: *Compatible-marginal spin alignment on three qubits and the uniform pair layer on four qubits*.
+| Ingredient or prior result | Source | Role in this paper |
+|---|---|---|
+| Compatible-marginal conjecture; arbitrary weighted three-qubit pair layer at Q=I/2 | Song and Chen, JMP 67, 112202 (2026), arXiv:2603.25410, Proposition 3 | Defines the target and supplies the small active sets in four-qubit weight lifting |
+| Classical alignment with independent classical summands | Alhejji and Knill, CMP 405, 119 (2024), Proposition IV.5 | Classical compression underlying the graph theorem |
+| Two-summand tensor-product majorization | Alhejji, AHP 27(3), 909–932 (2026), online 16 June 2025 | Established spectral background; not claimed as new |
+| Qubit stabilizer local-Clifford graph normal form | Van den Nest, Dehaene, De Moor, PRA 69, 022316 (2004), Theorem 1 | Stabilizer corollary |
+| Hermitian two-block majorization | Bourin, Lee, Lin, LAA 438, 2591–2598 (2013), Theorem 2.2 | W-class block estimate |
+| Vacuum–single-excitation canonical W-type states | Kintas and Turgut, JMP 51, 092202 (2010) | Identifies the W family |
+| Coherent states majorize symmetric cloning outputs | Lieb and Solovej, CMP 348, 567–578 (2016), Theorem 4.2 | Cloning ingredient, including the uniform-layer corollary |
+| Schur-sector loss–cloning decomposition | Ahmed et al., arXiv:2609.39747v3, 17 November 2026 | Combined with Lieb–Solovej; the resulting majorization is our stated corollary, not a theorem claimed to be explicitly written in that source |
+| Approximate depolarizing-output majorization | Song, Wang, Tomamichel, Fang, arXiv:2609.37240v2 | Confirms that recent literature still distinguishes exact conjecture from approximate results |
+| Three-qubit all-subset and four-qubit uniform-pair results; A1 ≤ 4/5 sufficient condition | Steve11ex public working manuscript, inspected source blob d80bef5a6133c185c1472c4dd2caf55947fb3769 | Prior working-note boundary, not a refereed theorem claim |
+| Four-qubit uniform-weight note | Yuxuan Zhang, 20 June 2026 | Public AI-assisted note; weight support is not assumed to mean every arbitrary subset weight |
 
-## Claims in the public working note
+The symmetric-qubit weighted one-erasure theorem also follows indirectly from uniform-layer alignment, reference amplification, and nested active sets. Its all-dimensional Gram proof is presented separately.
 
-- Theorem 1: all subset distributions on three qubits, arbitrary single-qubit reference Q.
-- Theorem 2: four qubits, uniform measure on the six two-element subsets, arbitrary Q. The aligned spectrum is stated explicitly.
-- For permutation-invariant subset distributions on four qubits, the remaining assertion is reduced to the scalar positive-part trace inequality tr(W-I)_+ <= 3 for the three-body marginal sum W.
-- The note proves this scalar bound for biseparable states and for pure states satisfying sum_i ||r_i||^2 <= 4/5, where r_i are the one-qubit Bloch vectors.
-- The public README states that the two master theorems are written in the paper but are not yet end-to-end Lean proofs. It reports 33 supporting Lean theorem declarations audited with zero sorry and only the standard Lean axioms.
+Candidate contributions requiring external novelty assessment are the explicit graph-basis witness application, the nonuniform W-class active-set proof, the arbitrary-dimensional symmetric Gram argument, the matching-sensitive two-excitation bound, the complete parity-subspace theorem, and the quantitative A1 ≤ 17/10 estimate. The exact LP duality, elementary endpoint cases, and reference-amplification argument are not promoted as independent breakthroughs.
 
-## Relevance to the present project
-
-These results are prior art and are not claimed here:
-1. arbitrary-weight n=3 compatible-marginal majorization;
-2. uniform two-body n=4 compatible-marginal majorization for arbitrary Q;
-3. the permutation-invariant n=4 reduction to tr(W-I)_+ <= 3 and the stated partial bounds.
-
-The remaining target in this project is the full non-permutation-invariant 16-weight n=4, Q=I/2 conjecture. The exact 16-variable fractional-cover LP and marginal-Hamiltonian operator reformulation in this project are alternative formulations; they are not claimed to solve the conjecture.
-
-## Formalization caveat
-
-The public repository's own README and lean/README.md explicitly distinguish:
-- supporting lemmas proved end-to-end in Lean;
-- the master three-qubit and uniform four-qubit statements, which are represented as Prop definitions but not proved end-to-end in Lean;
-- the written mathematical proofs in paper/main.tex.
-
-Do not describe the two master theorems as fully Lean-verified. The audit log covers 33 proved supporting declarations.
-
-## Citation
-
-Steve11ex, *Compatible-marginal spin alignment on three qubits and the uniform pair layer on four qubits*, public working note and Lean 4 artifacts, https://github.com/Steve11ex/compatible-spin-alignment (accessed 2 December 2026). The note is AI-assisted and unrefereed according to its own README.
+The bibliography distinguishes published articles from public working notes. No affiliation, peer review, full-conjecture solution, or university degree equivalence is asserted.

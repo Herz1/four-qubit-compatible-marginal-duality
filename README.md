@@ -1,71 +1,90 @@
-# Four-qubit compatible-marginal spin alignment: exact duality and partial results
+# Constructive Spin Alignment for Structured Entangled States
 
-**Status:** public research note in progress. The full arbitrary-weight n=4 conjecture is not solved here.
+**Working paper v0.2.0 · 2 December 2026 · unrestricted conjecture unresolved**
 
-This repository studies the compatible-marginal refinement of spin-alignment majorization for four qubits with maximally mixed reference Q=I/2. The weight vector ranges over all 16 subsets of [4].
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [中文说明](README.zh-CN.md) · [Reproducibility](docs/reproducibility.md) · [Corrections and limitations](audit/corrections.md)
 
-## Main mathematical result in this note
+This project studies compatible-marginal spin alignment: whether a positive weighted sum of reductions of one quantum state is spectrally majorized by the corresponding aligned product-state output. It develops analytic results for specified entangled input families and a quantitative four-qubit sufficient condition.
 
-For fixed global state rho, rank-k projector P, and subset I, define
-d_I = tr(P_I rho_I), where P_I is the partial trace of P over I^c.
+The repository began as a four-qubit LP exploration, hence its original URL. The current paper goes beyond four qubits for its structured-state theorems. The LP reformulation is standard finite minimax/cover duality; it is not the principal research claim.
 
-The original inequality for every weight vector mu is equivalent to the feasibility of a 16-variable LP:
-- 0 <= z_x <= 1;
-- sum_x z_x = k;
-- sum over x with I contained in the zero positions of x, z_x >= d_I for every nonempty I.
+## Results and exact scope
 
-This is an exact minimax / hypersimplex reformulation, not a relaxation. Its LP dual yields an equivalent operator inequality:
-K_k(M_y(rho)) <= k + C(y),
-where
-M_y(rho) = sum_A y_A (rho_{A^c} tensor I_A),
-C(y) = sum_J (sum_{A superset J} y_A - 1)_+,
-for all y_A >= 0 and all k=1,...,15.
+| Result | Inputs | Weights and reference | Status |
+|---|---|---|---|
+| Constructive graph alignment | Graph-diagonal states for any number of sites and any integer local dimension; local-unitary images and convex mixtures | Every subset weight; flat reference I/d | Analytic proof using classical compression; explicit simultaneous witness |
+| Stabilizer corollary | All pure qubit stabilizer states and the corresponding convex hull | Every subset weight; flat reference | Follows from known local-Clifford graph normal form |
+| Vacuum–single-excitation / W class | All states in the convex hull of local-unitary images of span(vacuum, single excitations) | Arbitrary one-site-erasure weights; arbitrary site-dependent qubit references | Analytic active-set block proof |
+| Symmetric subspace | States supported on Sym^n(C^d), including a noiseless reference | Arbitrary one-site-erasure weights at flat reference; arbitrary site-dependent references for qubits | Analytic Gram-sector proof in every d |
+| All uniform subset layers | Symmetric-subspace qubit inputs | Every nonnegative weight depending only on subset size; flat reference | Corollary of Ahmed et al.'s loss–cloning decomposition and Lieb–Solovej majorization, with explicit coefficients |
+| Four-qubit moment region | Pure states with total one-body Bloch length squared A1 ≤ 17/10, and their convex hull | Arbitrary one-erasure weights and site-dependent qubit references, by lifting | Analytic proof with exact rational polynomial checks; extends the previously reported A1 ≤ 4/5 condition |
+| Four-qubit Schmidt region | Pure states with largest Schmidt probability ≤ 1/2 across at least one 2\|2 partition, and their convex hull | Arbitrary one-erasure weights and site-dependent qubit references, by lifting | Analytic Werner–Holevo-map proof |
+| Parity-preserving four-qubit states | All density matrices commuting with a product of four local Pauli axes; stated reference extension and convex hull | Arbitrary one-erasure weights and arbitrary site-dependent qubit references | Complete analytic parity-subspace theorem from polar and moment bounds; includes number-conserving states |
+| Number-conserving four-qubit states | Density matrices commuting with total excitation number, including the stated reference extension | Arbitrary one-erasure weights and arbitrary site-dependent qubit references | Analytic two-excitation matching bound, sector decomposition, and weight lifting |
+| Downward-flow obstruction | A specific four-qubit GHZ input/projector | A proposed signed Möbius repair algorithm | Exact counterexample to that algorithm; a valid witness still exists |
 
-See paper/manuscript.md and docs/dual-game.md.
+Support on the symmetric subspace is stronger than permutation invariance of a mixed state. The graph result does not claim a normal form for every stabilizer state in composite local dimension. The A1 condition is a pure-state condition; it does not apply automatically to every mixed state having a small measured A1.
 
-## Proved partial cases
+## The four-qubit quantitative theorem
 
-1. The k=1 and k=15 Ky Fan inequalities hold in every dimension, for arbitrary weights and mixed global states.
-2. Full majorization holds when the weight support consists of pairwise disjoint nonempty subsets.
+For a pure four-qubit density matrix rho, write
 
-These results do not settle overlapping arbitrary weights.
+    W(rho) = sum_i rho_{-i} tensor I_i,
+    A1(rho) = sum_{i=1}^4 sum_{alpha=x,y,z} (tr rho sigma_i^alpha)^2.
 
-## Computational audit
+The paper proves
 
-The repository includes reproducible finite searches:
-- 50,000 random full nonempty-subset weight/state cases;
-- 50,000 random proper-nonempty-subset cases;
-- 30,000 marginal-Hamiltonian samples;
-- 3,000 direct dual-witness LP instances;
-- 960 alternating LP/eigenvector seesaw starts;
-- 2,000 direct states plus 200 seesaw starts for the permutation-invariant triple-layer scalar inequality.
+    A1(rho) <= 17/10  =>  W(rho) ≺ diag(4,1,1,1,1,0,...,0).
 
-No counterexample to the target conjecture was found. These are floating-point numerical experiments, not proofs.
+The proof combines exact purity identities, a spin-flip kernel, a two-dimensional spectral compression, and three rational polynomial certificates. See Section 7 of the PDF; theorem labels in the LaTeX source are authoritative if pagination changes.
 
-## Prior-art boundary
+A small-active-set lifting lemma extends this conclusion to arbitrary one-erasure weights and arbitrary site-dependent qubit reference states. The paper also proves alignment on the entire even and odd parity subspaces. By sector decomposition this covers every state commuting with total parity, including all number-conserving four-qubit inputs. The stronger Pauli-error bound is proved on the two-excitation sector and in the specified parity branches; it is not claimed for every low-Bloch parity input.
 
-The repository explicitly accounts for:
-- Song–Chen's counterexample to the unrestricted strong conjecture and their three-qubit compatible-marginal result;
-- Zhang's June 2026 n=4 uniform-weight note;
-- Alhejji's two-summand LP theorem and the later counterexample to a naive three-or-more-summand extension;
-- Steve11ex's public working note on the all-subset three-qubit case, the uniform n=4 pair layer, and the permutation-invariant n=4 triple-layer reduction.
+This extends a sufficient region. It does not establish the same inequality for all pure states. No assertion is made that A1 ≤ 17/10 is optimal.
 
-The full non-permutation-invariant 16-weight n=4 problem remains open in this project. No novelty or peer-review claim is made for the previously established cases. See docs/literature-review.md and docs/prior-art-audit.md.
+## Reproduce the checks
 
-## Reproduce
-
-Requirements: Python 3.11+, NumPy, SciPy.
+Python 3.10 was used. From the repository root:
 
     python -m pip install -r requirements.txt
     python tests/run_core_tests.py
+    python scripts/check_artifacts.py
+    python src/moment_certificate.py
 
-The recorded successful run is audit/test-run.txt (14 tests). Additional experiments and fixed seeds are documented in docs/reproducibility.md.
+The curated suite combines exact finite arithmetic identities with floating-point implementation checks. It includes independent partial traces, all 64 labelled four-qubit graphs, composite-dimension graph examples, rational W-class block identities, symmetric reference-assisted outputs, LP normalization checks, and the moment certificate. Finite checks do not replace the analytic proofs.
 
-## Repository and manuscript
+The final generated environment and test record is [audit/test-run.txt](audit/test-run.txt). The clean-source verification procedure is described in [docs/reproducibility.md](docs/reproducibility.md).
 
-Public repository: https://github.com/Herz1/four-qubit-compatible-marginal-duality
+To build the paper using an installed Tectonic executable:
 
-Main research note: paper/manuscript.md
+    python scripts/build_paper.py --tectonic tectonic
 
-This is a work in progress, not a complete proof of the general conjecture and not a refereed publication.
-3. Full majorization for fully separable global states; pure product inputs have exactly the aligned target spectrum.
+Optional PDF rendering requires requirements-paper.txt; see the reproducibility guide.
+
+## Prior work and claim boundaries
+
+The main sources are Song–Chen (compatible-marginal conjecture), Alhejji–Knill (classical alignment), Alhejji (two-summand majorization), Van den Nest–Dehaene–De Moor (qubit graph normal form), Bourin–Lee–Lin (Hermitian-block majorization), Lieb–Solovej (coherent cloning majorization), and Ahmed et al. (loss–cloning decomposition). Public notes by Steve11ex and Yuxuan Zhang are identified as working notes, not treated as refereed articles.
+
+The paper credits these ingredients and gives full derivations of its stated results. The qubit symmetric one-erasure theorem also follows indirectly from the uniform-layer corollary and reference amplification. A literature search cannot establish universal priority; the proposed new combinations and quantitative estimates need external expert assessment.
+
+The unrestricted compatible-marginal conjecture, including arbitrary four-qubit inputs and arbitrary subset weights, remains unresolved here. No counterexample to that target was found.
+
+## Computational record and corrections
+
+Historical random and alternating searches are preserved with their limitations. They are evidence about a finite numerical search, not proofs. In particular:
+
+- A 30,000-trial marginal-Hamiltonian raw file was overwritten; only its progress summary survives.
+- A later 10,000-trial file combines three diagnostics and shares a seed prefix with that search.
+- The old triple-layer state scheduler omitted some intended families through modulo aliasing; the implementation is corrected, but the old result remains labelled historical.
+- Raw LP slack and normalized weight-game values have different units; the corrected code tests the normalized equality.
+- An earlier principal-down-set transport claim was false and is replaced by an exact GHZ obstruction.
+
+See [data/README.md](data/README.md) and [audit/corrections.md](audit/corrections.md).
+
+## Research process, citation, and license
+
+This is an AI-assisted working paper with separate internal AI proof audits. It has not received external peer review. The public handle Herz1 identifies repository responsibility; no institution, degree equivalence, or human expert endorsement is asserted.
+
+Use [CITATION.cff](CITATION.cff) and cite the exact release or commit. Code and original text are available under the MIT license. Downloaded third-party papers are not included in the release.
+
+Repository: https://github.com/Herz1/four-qubit-compatible-marginal-duality

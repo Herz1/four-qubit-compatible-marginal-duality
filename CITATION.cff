@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the working-paper version and exact release or commit used."
+type: software
+title: "Constructive Spin Alignment for Structured Entangled States"
+authors:
+  - name: "Herz1"
+version: 0.2.0
+date-released: 2026-12-02
+url: "https://github.com/Herz1/four-qubit-compatible-marginal-duality"
+repository-code: "https://github.com/Herz1/four-qubit-compatible-marginal-duality"
+license: MIT
+abstract: "Analytic structured-state spin-alignment results, exact finite certificates, and reproducibility artifacts. The unrestricted conjecture remains unresolved. AI-assisted working paper, not externally peer reviewed."
+keywords:
+  - quantum information
+  - majorization
+  - spin alignment
+  - compatible marginals

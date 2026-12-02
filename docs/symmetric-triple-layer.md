@@ -1,29 +1,20 @@
-# Four-qubit permutation-invariant triple layer
+# The four-qubit one-erasure layer
 
-This is a special subproblem identified in the public Steve11ex working note. It is prior art, not a new claim of this project.
+Set W(rho)=sum_i rho_{-i} tensor I_i. The target spectrum is (4,1,1,1,1,0,...,0). Equivalently tr(W-I)_+ ≤ 3.
 
-Let
-W(rho)=sum_{i=1}^4 rho_[4]\\{i} tensor I_i,
-where the three-body reduced state is tensored with the unnormalized identity on the omitted qubit. Then tr(W)=8.
+The current manuscript proves this for:
 
-For the aligned product input, W_* has spectrum
-4, 1, 1, 1, 1, 0,...,0
-with 11 zeros. Its Ky Fan excess over the identity is
-max_k (K_k(W_*)-k)=3.
-For any positive semidefinite W,
-tr(W-I)_+ = max_k (K_k(W)-k).
-Therefore the uniform three-body layer majorization problem is equivalent to
-tr(W(rho)-I)_+ <= 3.
+- pure states with A1 ≤ 17/10, and the convex hull of those states;
+- pure states whose largest Schmidt probability is at most 1/2 in some 2|2 split, and their convex hull;
+- every state supported in the two-excitation sector;
+- every four-qubit state commuting with total parity, including coherent superpositions within either parity sector, and the stated reference extension;
+- every four-qubit state commuting with total excitation number, as a contained family;
+- the other structured classes proved in the paper.
 
-The Steve11ex note proves this inequality for biseparable states and for pure states whose one-qubit Bloch vectors satisfy sum_i ||r_i||^2 <= 4/5. It leaves the general pure-state case as an open scalar inequality.
+For four qubits, any such uniform-layer conclusion lifts to arbitrary one-erasure weights. Active sets of one, two, or three sites use the universal Song–Chen three-qubit result plus reference amplification; only the four-site active set requires the stated hypothesis. A flat-plus-rank-one decomposition then allows arbitrary site-dependent qubit reference states.
 
-## Independent numerical audit
+The stronger sufficient inequality tr(B-I)_+ ≤ 1 for B=W-2 rho is proved for the two-excitation sector. It remains unresolved for arbitrary inputs.
 
-The local script src/symmetric_triple_layer_sweep.py:
-- sampled 2,000 states (Haar, real-Haar, GHZ, W, product, and unequal-GHZ);
-- ran 200 alternating state/projector seesaw starts;
-- maximized tr(W-I)_+ by alternating the positive spectral projector of W-I with the top eigenvector of the adjoint marginal map.
+The A1 and Schmidt hypotheses are nonlinear pure-state restrictions; they are not automatic reference-assisted subspace theorems. The fixed-excitation and symmetric-subspace results do allow the precise reference extensions stated in the paper.
 
-The best value was exactly 3.0 to floating-point precision, attained at a product state after the seesaw. No violation was found. This is exploratory evidence only and does not prove the trace inequality.
-
-The stronger candidate operator bound W <= I+3|psi><psi| is a separate conjectural strengthening and is not assumed by the manuscript.
+This input restriction is distinct from the phrase “permutation-invariant weights.” Neither the four-qubit uniform layer for all inputs nor the all-subset arbitrary-weight conjecture is solved here.

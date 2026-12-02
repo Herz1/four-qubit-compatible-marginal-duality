@@ -1,0 +1,134 @@
+\section{All uniform subset layers on symmetric qubits}\label{sec:uniform}
+The preceding theorem concerns one-site erasures with arbitrary weights.
+For symmetric qubit inputs there is a complementary result: all retained
+subset sizes are allowed when the weights depend only on the size.
+It follows by combining the Schur-sector loss--cloning decomposition
+of Ahmed et al.\ \cite{Ahmed} with coherent-state majorization
+\cite[Theorem 4.2]{LS}. We give the coefficient argument to specify the
+normalization and the resulting scope.
+
+For \(0\le k\le n\), define the unnormalized layer
+\[
+ \mathcal H_{n,k}(\rho)
+   =\sum_{\substack{I\subseteq[n]\\|I|=k}}\rho_I\otimes\id_{I^c}.
+\]
+Its trace is \(\binom nk2^{n-k}\).
+\begin{theorem}[Uniform layers on the symmetric subspace]\label{thm:uniform}
+For every density matrix supported on
+\(\operatorname{Sym}^n(\C^2)\) and every \(k\),
+\[
+ \mathcal H_{n,k}(\rho)\prec
+ \mathcal H_{n,k}(\proj{0^n}).
+\]
+Consequently \(H_\mu(\rho)\prec T_\mu\) for every nonnegative family
+\(\mu_I\) depending only on \(|I|\), at flat qubit reference.
+Both statements extend to a noiseless reference, local-unitary images,
+and convex mixtures of these inputs.
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal L_{n\to s}\) be partial trace from the symmetric
+\(n\)-particle space to the symmetric \(s\)-particle space. Define the
+normalized universal symmetric cloning map
+\[
+ \mathcal C_{s\to N}(X)
+  =\frac{s+1}{N+1}\,P_N(X\otimes\id^{\otimes(N-s)})P_N,
+ \qquad 0\le s\le N,
+\]
+where \(P_N\) is the projector onto \(\operatorname{Sym}^N(\C^2)\).
+The Schur sector indexed by \(r\), \(0\le r\le\lfloor n/2\rfloor\),
+has spin space \(\operatorname{Sym}^{N}(\C^2)\), \(N=n-2r\), and
+multiplicity
+\[
+ m_{n,r}=\binom nr-\binom n{r-1},
+ \qquad \binom n{-1}=0.
+\]
+In a fixed Schur basis, the corresponding block of \(\mathcal H_{n,k}\)
+is
+\begin{equation}\label{eq:uniform-block}
+ B_{r,k}(\rho)=
+ \sum_{s=\max(0,k-r)}^{\min(k,N)}
+ \binom r{k-s}\binom{N+1}{s+1}
+ \mathcal C_{s\to N}\bigl(\mathcal L_{n\to s}(\rho)\bigr),
+\end{equation}
+tensored with the identity on its multiplicity space.
+In particular the multiplicity identity is not trace normalized.
+
+For completeness, obtain \eqref{eq:uniform-block} as follows.
+For \(E_{\eta,b}(X)=\eta X+b(\tr X)\id_2\),
+\[
+ E_{\eta,b}^{\otimes n}(\rho)
+   =\sum_{k=0}^n\eta^k b^{n-k}\mathcal H_{n,k}(\rho).
+\]
+On a coherent input \(P_v^{\otimes n}\), the output is
+\(A^{\otimes n}\), \(A=\eta P_v+b\id_2\).
+Its \(r\)-th Schur block is
+\[
+ (\det A)^r\,P_N A^{\otimes N}P_N
+ =[b(\eta+b)]^r
+ \sum_{s=0}^N\binom{N+1}{s+1}\eta^s b^{N-s}
+       \mathcal C_{s\to N}(P_v^{\otimes s}).
+\]
+Coherent projectors span the operator space on
+\(\operatorname{Sym}^n(\C^2)\): if all their expectations of an operator
+vanish, its homogeneous polynomial in the coordinates of \(v,\bar v\)
+has all coefficients zero. Thus the identity extends by linearity to
+every symmetric-subspace input, replacing \(P_v^{\otimes s}\) by
+\(\mathcal L_{n\to s}(\rho)\).
+Extracting the coefficient of \(\eta^k b^{n-k}\) proves
+\eqref{eq:uniform-block}. This is the positive-coefficient form of the
+loss--cloning decomposition in \cite{Ahmed}.
+
+For every density matrix \(\sigma\) on the symmetric \(s\)-particle
+space, Lieb--Solovej majorization gives
+\[
+ \mathcal C_{s\to N}(\sigma)
+ \prec \mathcal C_{s\to N}(\proj{0^s}).
+\]
+In the \(N\)-particle Dicke basis, the latter eigenvalues, indexed by
+the excitation number \(\ell=0,\ldots,N\), are
+\[
+ \frac{s+1}{N+1}\frac{\binom{N-\ell}{s}}{\binom Ns}
+ =\frac{\binom{N-\ell}{s}}{\binom{N+1}{s+1}}.
+\]
+They decrease with \(\ell\), in the same order for every \(s\).
+All coefficients in \eqref{eq:uniform-block} are nonnegative, so
+Ky Fan subadditivity is exact on the coherent targets. Hence
+\(B_{r,k}(\rho)\prec B_{r,k}(\proj{0^n})\).
+Every block has input-independent trace. Direct sums, with the stated
+multiplicities, prove the layer inequality.
+
+The coherent block entries simplify by Vandermonde's identity to
+\[
+ \sum_s\binom r{k-s}\binom{N-\ell}s
+   =\binom{n-r-\ell}{k}.
+\]
+Equivalently, in the physical computational basis the aligned layer is
+diagonal with value \(\binom{n-h}{k}\) at Hamming weight \(h\).
+These entries decrease with \(h\) for every \(k\).
+The aligned layers therefore have a common decreasing order, and their
+inequalities may be added with any nonnegative size-dependent
+coefficients, including the flat reset factors \(2^{-(n-k)}\).
+
+For the reference extension, divide a nonzero weighted layer map by
+its constant output trace to obtain a channel on the symmetric input
+subspace. Apply the complementary-channel argument given after
+Theorem~\ref{thm:symmetric}, and multiply back by the trace.
+The zero map is immediate. Local-unitary covariance and convexity give
+the remaining extensions.
+\end{proof}
+
+For example, \(n=4,k=2\) gives blocks
+\(10\mathcal C_{2\to4}(\rho_2)\) of multiplicity one,
+\(3\mathcal C_{1\to2}(\rho_1)+\rho_2\) of multiplicity three,
+and the scalar \(1\) of multiplicity two.
+Their total trace is \(10+3\cdot4+2=24\).
+
+The theorem is a corollary of the cited decomposition and cloning
+majorization, not a claim that either source states this formulation.
+For qubits, the weighted one-erasure result also follows indirectly
+from this theorem, reference extension, and nested active sets.
+The Gram proof in the preceding section gives the arbitrary-dimensional
+extension directly.
+Neither theorem covers arbitrary input states with size-dependent
+weights, or arbitrary asymmetric subset weights on symmetric inputs.

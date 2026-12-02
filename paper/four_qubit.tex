@@ -1,0 +1,231 @@
+\section{A larger certified four-qubit region}\label{sec:four}
+For four qubits define
+\[
+ W(\rho)=\sum_{i=1}^4\rho_{-i}\otimes\id_i,\qquad
+ W_*=\diag(4,1,1,1,1,0^{[11]}).
+\]
+Since \(\tr W=8\), \(W\prec W_*\) is equivalent to
+\(\tr(W-\id)_+\le3\). Only \(K_2\le5,K_3\le6,K_4\le7\) are nontrivial:
+\(K_1\le4\) follows termwise and the remaining prefixes follow from the
+trace. This is the residual symmetric four-qubit inequality isolated
+in \cite{Steve}.
+
+\begin{theorem}[A Bloch-length sufficient condition]\label{thm:moment}
+Let \(\rho=\proj{\psi}\) be a pure four-qubit state, and let
+\(a=\sum_i\|\boldsymbol r_i\|^2\), where \(\boldsymbol r_i\) is the
+Bloch vector of \(\rho_i\). If \(a\le17/10\), then \(W(\rho)\prec W_*\).
+The conclusion extends to the convex hull of these pure states.
+\end{theorem}
+The hypothesis in this proof is on pure inputs. Small Bloch length
+of an arbitrary mixed state does not itself supply a decomposition
+into the certified pure states.
+
+\subsection{Spin flip, purity, and a two-dimensional compression}
+Let \(A_j=\sum_{\mathrm{wt}(P)=j}|\tr(\rho P)|^2\) be the Pauli sector
+lengths, with \(A_0=1,A_1=a\). Pure-state normalization and equality of
+complementary purities give
+\[
+ \sum_{j=0}^4A_j=16,\qquad A_3=12+a-2A_2,\qquad A_4=3-2a+A_2.
+\]
+For \(\widetilde\rho=Y^{\otimes4}\rho^{\mathsf T}Y^{\otimes4}\), put
+\(\tau=\tr(\rho\widetilde\rho)=|\langle\psi|\widetilde\psi\rangle|^2\).
+Spin flip multiplies the weight-\(j\) Pauli sector by \((-1)^j\), so
+\begin{equation}\label{eq:sector}
+ A_2=a+2+4\tau,\qquad a\le4(1-\tau).
+\end{equation}
+For completeness, the latter bound follows from \(A_2\le6\).
+On a pure three-qubit state the total two-body sector length is \(3\),
+by summing complementary-purity identities. Convexity gives at most
+\(3\) for a mixed triple. Summing the four triples counts every pair
+twice.
+
+Pauli twirling gives
+\begin{equation}\label{eq:W-Pauli}
+ W=2\rho+\frac12\sum_{i=1}^4\sum_{\alpha=x,y,z}
+ \sigma_i^\alpha\rho\sigma_i^\alpha .
+\end{equation}
+Thus \(W\ge0,\tr W=8,\rank W\le13\).
+Pauli orthogonality and \eqref{eq:sector} give the exact second moment
+\begin{equation}\label{eq:Q}
+ Q:=\tr W^2=\tfrac14(16+9a+4A_2+A_3)
+ =8+3a+2\tau\le10+\tfrac52a.
+\end{equation}
+
+Set \(B=W-2\rho\). For every local Pauli \(\sigma\),
+\(\langle\widetilde\psi|\sigma|\psi\rangle=0\):
+the matrix \(Y^{\otimes4}\sigma\) is skew-symmetric, so its quadratic
+form on \(\psi\) vanishes. Hence
+\(B\ket{\widetilde\psi}=0\).
+Choose a phase with
+\(\langle\psi|\widetilde\psi\rangle=\sqrt{\tau}\).
+Also \(\langle\psi|W|\psi\rangle=2+a/2\).
+For \(a>0\), \(\tau<1\), and the compression to
+\(\psi,(\widetilde\psi-\sqrt{\tau}\psi)/\sqrt{1-\tau}\) is
+\[
+ \begin{pmatrix}
+ 2+a/2&-\sqrt{\tau}\,a/(2\sqrt{1-\tau})\\
+ -\sqrt{\tau}\,a/(2\sqrt{1-\tau})&\tau a/(2(1-\tau))
+ \end{pmatrix}.
+\]
+Its largest eigenvalue \(L=2+x\) bounds \(\lambda_1(W)\) below.
+With \(u=a/[4(1-\tau)]\in[a/4,1]\),
+\[
+ L=1+u+\sqrt{(1-u)^2+a}.
+\]
+This expression increases with \(u\), giving
+\[
+ a/2\le x\le\sqrt a,\qquad
+ \delta:=x^2+2x-a=2ux>0,\qquad
+ Q=10+3a-\frac{ax}{\delta}.
+\]
+If \(a=0\), \eqref{eq:Q} and \((t-1)_+\le t^2/4\) already give
+\(\tr(W-\id)_+\le5/2\).
+
+\subsection{Excluding a violating prefix by its required purity}
+For \(k=2,3,4\), put \(S_k=k+3\). Cauchy--Schwarz, using rank at most
+\(13\), gives
+\[
+ Q\ge f_k(\lambda_1,K_k),\qquad
+ f_k(t,S)=t^2+\frac{(S-t)^2}{k-1}+\frac{(8-S)^2}{13-k}.
+\]
+Suppose \(K_k>S_k\) and \(L\ge S_k/k\).
+The convex function \(f_k\) has
+\(\partial_t f_k(L,S_k)\ge0\) and
+\(\partial_S f_k(L,S_k)>0\); the latter follows, for example, from
+\(L\le2+\sqrt{17/10}<10/3\).
+Its supporting hyperplane therefore gives
+\[
+ Q>f_k(L,S_k)=R_k(x),
+\]
+where
+\begin{align*}
+ R_2(x)&=\frac{152}{11}+2x^2-2x,\\
+ R_3(x)&=\frac{62}{5}+\frac32x^2,\\
+ R_4(x)&=\frac{112}{9}+\frac23x+\frac43x^2.
+\end{align*}
+The condition on \(L\) is automatic except at \(k=2,x<1/2\).
+There \(a\le2x<1\), so \(Q<25/2\), whereas \(K_2>5\) alone requires
+\(Q>25/2+9/11\). Thus that case is impossible.
+
+\subsection{An exact scalar certificate}
+It remains to prove \(Q<R_k(x)\) when \(a\le17/10\).
+
+If \(0<x\le9/10\), rewrite
+\[
+ Q=10+3x^2+7x-\left(3\delta+\frac{x^2(x+2)}{\delta}\right).
+\]
+Arithmetic--geometric mean bounds the parenthesis below by
+\(2x\sqrt{3x+6}\). On \(0\le x\le1\),
+\[
+ \sqrt{3x+6}\ge\frac{12+3x}{5},\qquad
+ 3x+6-\left(\frac{12+3x}{5}\right)^2
+ =\frac{3(1-x)(3x+2)}{25}.
+\]
+Consequently
+\begin{align*}
+ R_2-Q&\ge\frac{42}{11}+\frac{x^2}{5}-\frac{21x}{5}
+        \ge\frac{1101}{5500},\\
+ R_3-Q&\ge\frac{12}{5}-\frac{11x}{5}-\frac{3x^2}{10}
+        \ge\frac{177}{1000},\\
+ R_4-Q&\ge\frac{22}{9}-\frac{23x}{15}-\frac{7x^2}{15}
+        \ge\frac{3089}{4500}.
+\end{align*}
+Each polynomial decreases on this interval, and the displayed constants
+are its values at \(9/10\).
+
+For \(x\ge9/10\), \(Q\) increases with \(a\) on \(0\le a\le17/10\).
+Indeed
+\[
+ \frac{\partial Q}{\partial a}
+ =3-\frac{x^2(x+2)}{(x^2+2x-a)^2}>0.
+\]
+To verify the sign, set \(r(x)=x+2-17/(10x)\).
+The difference \(r(x)-\sqrt{(x+2)/3}\) increases for \(x\ge9/10\),
+since \(r'(x)>1\), whereas the derivative of
+\(\sqrt{(x+2)/3}\) is less than \(1\). At \(9/10\) both quantities are positive and their squares
+differ by \(451/8100>0\).
+Thus, with \(\delta_0=x^2+2x-17/10>0\),
+\[
+ Q\le Q_{\rm cap}:=\frac{151}{10}-\frac{17x}{10\delta_0}.
+\]
+Put \(t=x-1\ge-1/10\). Exact polynomial identities are
+\begin{align*}
+ 1100\delta_0(R_2-Q_{\rm cap})
+ &=37-910t+10250t^2+11000t^3+2200t^4,\\
+ 100\delta_0(R_3-Q_{\rm cap})
+ &=14+80t+1275t^2+900t^3+150t^4,\\
+ 900\delta_0(R_4-Q_{\rm cap})
+ &=763+3070t+12970t^2+7800t^3+1200t^4.
+\end{align*}
+Using \(t^3\ge-t^2/10\) and discarding the nonnegative quartic terms,
+these are bounded below by
+\[
+ 37-910t+9150t^2,\quad
+ 14+80t+1185t^2,\quad
+ 763+3070t+12190t^2.
+\]
+Their leading coefficients are positive. Their discriminants are,
+respectively,
+\[
+ -526100,\qquad -59960,\qquad -27778980.
+\]
+Therefore each of the three quadratics is strictly positive.
+This contradicts every possible violating prefix and proves
+Theorem~\ref{thm:moment}. Convexity supplies its stated mixed-state
+extension.
+
+\subsection{A separate two-versus-two Schmidt criterion}
+We record a second sufficient region, using the qubit pair map.
+In a two-qubit magic basis, the six local Pauli matrices are an
+orthogonal basis of the imaginary skew-symmetric \(4\times4\) matrices,
+with squared Hilbert--Schmidt norm \(4\). Hence
+\[
+ \frac12\sum_{\alpha}
+ \bigl(\sigma_1^\alpha X\sigma_1^\alpha+
+       \sigma_2^\alpha X\sigma_2^\alpha\bigr)
+ =\tr(X)\id_4-X^{\mathsf T}=:\Omega_4(X).
+\]
+One possible basis is
+\((\ket{\Phi^+},i\ket{\Phi^-},i\ket{\Psi^+},\ket{\Psi^-})\).
+The identity can also be checked using the six matrices
+\(i(E_{ij}-E_{ji})\).
+
+\begin{proposition}[A Schmidt sufficient condition]\label{prop:Schmidt}
+If a pure four-qubit input has largest Schmidt eigenvalue at most
+\(1/2\) across any \(2|2\) cut, then \(W(\rho)\prec W_*\).
+\end{proposition}
+\begin{proof}
+In magic bases on that cut,
+\[
+ B=W-2\rho=(\Omega_4\otimes\mathrm{id})(\rho)
+             +(\mathrm{id}\otimes\Omega_4)(\rho).
+\]
+Let the Schmidt eigenvalues be
+\(\lambda_1\ge\cdots\ge\lambda_4\ge0\), \(\sum_i\lambda_i=1\).
+Each summand is positive, with six possibly nonzero eigenvalues
+\(\lambda_i+\lambda_j\), \(i<j\).
+Indeed transpose covariance permits a separate Schmidt-basis reduction
+for each summand. Its block on \(\ket{ij},\ket{ji}\) is
+\[
+ \begin{pmatrix}
+ \lambda_j&-\sqrt{\lambda_i\lambda_j}\\
+ -\sqrt{\lambda_i\lambda_j}&\lambda_i
+ \end{pmatrix},
+\]
+with eigenvalues \(0,\lambda_i+\lambda_j\); diagonal directions give
+zero. This does not assert simultaneous diagonalizability of the two
+summands. In particular \(0\le B\le2\id\).
+
+Ky Fan subadditivity and \eqref{eq:positive-part} give
+\[
+ \tr(B-\id)_+\le
+ \sum_{i<j}(2(\lambda_i+\lambda_j)-1)_+
+ =\max(4\lambda_1-1,\,1-4\lambda_4).
+\]
+For the equality, pair complementary pairs of indices; the three
+resulting contributions are absolute values, of which the first two
+have nonnegative arguments by ordering.
+If \(\lambda_1\le1/2\), this bound is at most \(1\).
+Adding \(2\rho\) increases the positive-part trace by at most \(2\),
+proving the claim.
+\end{proof}

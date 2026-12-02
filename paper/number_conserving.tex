@@ -1,0 +1,150 @@
+\section{Four-qubit states with conserved excitation number}\label{sec:number}
+Here a different four-qubit family admits the stronger bound from
+Section~\ref{sec:audit}. Let
+\(\mathcal E_j\) be the span of computational basis vectors with exactly
+\(j\) excitations, and let \(N=\sum_i\proj{1}_i\).
+
+\begin{theorem}[The two-excitation sector]\label{thm:two-excitation}
+For every density matrix supported on \(\mathcal E_2\), put
+\(W=\sum_{i=1}^4\rho_{-i}\otimes\id_i\) and \(B=W-2\rho\).
+Then \(\tr(B-\id)_+\le1\), and consequently
+\(W\prec\diag(4,1,1,1,1,0,\ldots,0)\).
+\end{theorem}
+\begin{proof}
+By convexity it suffices to take
+\(\psi=\sum_{i<j}a_{ij}\ket{ij}\), \(\sum_{i<j}|a_{ij}|^2=1\).
+Let \(A\) be complex symmetric with zero diagonal and \(A_{ij}=a_{ij}\).
+Define \(A^\sharp_{ij}=a_{k\ell}\) when
+\(\{k,\ell\}=[4]\setminus\{i,j\}\), again with zero diagonal.
+Set
+\[
+ q_1=|a_{12}|^2+|a_{34}|^2,\quad
+ q_2=|a_{13}|^2+|a_{24}|^2,\quad
+ q_3=|a_{14}|^2+|a_{23}|^2,\qquad q=\max_jq_j.
+\]
+The Pauli representation
+\(B=\tfrac12\sum_{i,\alpha=x,y,z}\sigma_i^\alpha\rho\sigma_i^\alpha\)
+shows that the \(X,Y\) contributions cancel cross terms between raising
+and lowering. Thus the one- and three-excitation blocks of \(B\) are
+\(AA^*\) and \(A^\sharp(A^\sharp)^*\), respectively.
+For the latter, label a three-excitation vector by its missing site.
+The two-excitation block is \(\tfrac12\sum_i Z_i\rho Z_i\).
+Its Gram matrix is
+\[
+ \frac12\sum_{i<j}|a_{ij}|^2z_{ij}z_{ij}^{\mathsf T},
+\]
+where \(z_{ij}\) has minus signs at \(i,j\) and plus signs elsewhere.
+Complementary pairs give opposite vectors; the three matching vectors
+are orthogonal and have squared norm four.
+The potentially nonzero eigenvalues of this block are therefore \(2q_1,2q_2,2q_3\).
+
+Each of \(AA^*,A^\sharp(A^\sharp)^*\) has trace two, so each has at most
+one eigenvalue strictly above one. Since \(\sum_jq_j=1\),
+\begin{equation}\label{eq:matching-excess}
+ \tr(B-\id)_+
+ =(\|A\|_\infty^2-1)_+
+  +(\|A^\sharp\|_\infty^2-1)_+ +(2q-1)_+.
+\end{equation}
+Takagi factorization gives
+\(\|A\|_\infty=\max_{\|x\|=1}|x^{\mathsf T}Ax|\).
+Writing \(t_i=|x_i|^2\), Cauchy--Schwarz yields
+\[
+ |x^{\mathsf T}Ax|^2\le4\sum_{i<j}t_it_j
+ =2\left(1-\sum_it_i^2\right)\le\tfrac32.
+\]
+There is also a matching-sensitive bound
+\(\|A\|_\infty^2\le2-q_j\).
+For the matching \(12|34\), set
+\(u=t_1+t_2\), \(v=t_3+t_4\), \(z=uv\).
+Then \(u+v=1\), and
+\[
+ \begin{split}
+ |x^{\mathsf T}Ax|
+ &\le2\sqrt{q_1}\sqrt{t_1t_2+t_3t_4}
+       +2\sqrt{1-q_1}\sqrt{uv}\\
+ &\le\sqrt{q_1}\sqrt{1-2z}
+       +2\sqrt{1-q_1}\sqrt z
+ \le\sqrt{2-q_1}.
+ \end{split}
+\]
+The last step is Cauchy--Schwarz against the unit vector
+\((\sqrt{1-2z},\sqrt{2z})\).
+The same bounds hold for \(A^\sharp\), whose matching masses are
+identical.
+If \(q\le1/2\), the first two positive parts in
+\eqref{eq:matching-excess} are each at most \(1/2\), and the third
+vanishes. If \(q\ge1/2\), they are each at most \(1-q\), so their sum
+with \(2q-1\) is at most one.
+
+Finally \(W=B+2\rho\) gives
+\(\tr(W-\id)_+\le\tr(B-\id)_++2\le3\).
+Thus \(K_k(W)\le k+3\); together with positivity and \(\tr W=8\),
+this is the stated majorization. Convexity covers mixed inputs.
+\end{proof}
+
+\begin{lemma}[Lifting the four-site layer]\label{lem:four-lift}
+Let \(\rho\) be a state of four qubits, possibly with a noiseless
+reference \(R\), and suppose
+\[
+ F_{[4]}(\rho)=\sum_{i=1}^4\rho_{R,-i}\otimes\id_i
+ \prec\diag(4,1^{[4]},0,\ldots).
+\]
+Then, for all \(w_i\ge0\),
+\[
+ \sum_iw_i\rho_{R,-i}\otimes\id_i
+ \prec\diag\left(\sum_iw_i,w_1,w_2,w_3,w_4,0,\ldots\right).
+\]
+For arbitrary qubit states \(Q_i\) with eigenvalues
+\(\alpha_i\ge\beta_i\), replacing \(\id_i\) by \(Q_i\) gives the target
+\[
+ \diag\left(\sum_iw_i\alpha_i,w_1\beta_1,w_2\beta_2,
+                          w_3\beta_3,w_4\beta_4,0,\ldots\right).
+\]
+\end{lemma}
+\begin{proof}
+For every active set \(A\) with \(|A|\le3\),
+\(F_A(\rho)\prec\diag(|A|,1^{[|A|]},0,\ldots)\) holds for arbitrary
+inputs. The three-site assertion is \cite[Proposition 3]{SC},
+amplified by the complementary-channel argument after
+Theorem~\ref{thm:symmetric}; passive sites are absorbed into \(R\).
+The one- and two-site cases also follow from that proposition by
+zeroing inactive weights and adjoining pure spectator sites before
+reference amplification.
+Order \(w_1\ge\cdots\ge w_4\ge w_5=0\).
+Use the nested decomposition
+\(\sum_m(w_m-w_{m+1})F_{\{1,\ldots,m\}}(\rho)\).
+The first three active-set inequalities are universal, and the
+fourth is the hypothesis. The aligned targets have a common decreasing
+order: the pure reference with the physical vacuum, then the four
+single excitations in weight order, then zeros.
+Ky Fan subadditivity yields exactly the asserted target.
+The \(Q_i\) claim follows from the flat-plus-rank-one decomposition
+used in Theorem~\ref{thm:W}.
+\end{proof}
+
+\begin{corollary}[Number-conserving inputs]\label{cor:number}
+Every four-qubit density matrix commuting with \(N\) satisfies
+arbitrary one-site-erasure alignment, including arbitrary
+site-dependent qubit reference states.
+The conclusion holds with a noiseless reference for joint states
+commuting with \(\id_R\otimes N\), and for local-unitary images and
+convex mixtures of these classes.
+\end{corollary}
+\begin{proof}
+Decompose into the fixed-excitation sectors.
+Sectors zero and four are product sectors; sectors one and three
+follow from Theorem~\ref{thm:W} and a simultaneous bit flip; sector two
+follows from Theorem~\ref{thm:two-excitation} and
+Lemma~\ref{lem:four-lift}. On each fixed-sector input subspace the
+universal pure-output bound extends to a reference by the
+complementary-channel argument. Convexity finishes the proof.
+\end{proof}
+
+Lemma~\ref{lem:four-lift} also upgrades
+Theorem~\ref{thm:moment} and Proposition~\ref{prop:Schmidt}
+to arbitrary one-site-erasure weights and arbitrary \(Q_i\).
+Their stated pure-state regions and convex-hull extensions remain the
+input hypotheses. Reference assistance is not automatically inferred
+for these nonlinear regions.
+Corollary~\ref{cor:number} does not permit arbitrary coherent
+superpositions between different excitation sectors.

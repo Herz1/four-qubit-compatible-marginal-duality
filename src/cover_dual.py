@@ -7,7 +7,7 @@ M=np.array([[(J&A)==J for J in range(D)] for A in range(D)],dtype=float)
 B=M.T
 
 def solve_cover_mass(d):
-    """h(A)=d_[4]\A. Return min mass tau and an LP dual certificate."""
+    """h(A)=d_{complement of A}. Return min mass tau and an LP dual certificate."""
     h=np.array([d[15^A] for A in range(D)],float)
     # Primal: min 1.z, M z >= h, 0<=z<=1.
     pr=linprog(np.ones(D),A_ub=-M,b_ub=-h,bounds=[(0.,1.)]*D,method="highs")

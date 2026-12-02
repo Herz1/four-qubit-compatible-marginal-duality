@@ -1,0 +1,153 @@
+\section{All parity-preserving four-qubit inputs}\label{sec:parity}
+The number-conserving family is contained in a larger class.
+Let \(\Pi=Z^{\otimes4}\), with parity eigenspaces
+\(\mathcal P_+\) and \(\mathcal P_-\), each of dimension eight.
+
+\begin{theorem}[Parity-preserving inputs]\label{thm:parity}
+Let \(\rho\) be a four-qubit density matrix with \([\rho,\Pi]=0\).
+For all \(w_i\ge0\) and all qubit states \(Q_i\), one has
+\[
+ \sum_iw_i\,\rho_{-i}\otimes Q_i
+ \prec\diag\left(\sum_iw_i\alpha_i,w_1\beta_1,w_2\beta_2,
+                            w_3\beta_3,w_4\beta_4,0,\ldots\right),
+\]
+where \(\alpha_i\ge\beta_i\) are the eigenvalues of \(Q_i\).
+The same bound holds with a noiseless reference for joint states
+commuting with \(\id_R\otimes\Pi\), with the appropriate zero padding.
+It also holds for local-unitary images and convex mixtures of these
+classes.
+\end{theorem}
+
+\begin{proof}
+We first prove the uniform flat inequality \(W(\rho)\prec W_*\) for
+every pure \(\rho\) supported on \(\mathcal P_+\).
+Write
+\[
+ \psi=a_0\ket{0000}+\sum_{i<j}a_{ij}\ket{ij}+b_0\ket{1111},
+ \qquad |a_0|^2+|b_0|^2+\sum_{i<j}|a_{ij}|^2=1.
+\]
+Let \(A\) and \(C=A^\sharp\) be the zero-diagonal symmetric pair matrices
+from Theorem~\ref{thm:two-excitation}.
+Define the four complementary-pair masses
+\[
+ q_0=|a_0|^2+|b_0|^2,\qquad
+ q_1=|a_{12}|^2+|a_{34}|^2,\quad
+ q_2=|a_{13}|^2+|a_{24}|^2,\quad
+ q_3=|a_{14}|^2+|a_{23}|^2.
+\]
+They are nonnegative and sum to one.
+For \(B=W-2\rho\), the parity-even block comes from the \(Z_i\)
+Kraus vectors and has potentially nonzero eigenvalues
+\(2q_0,2q_1,2q_2,2q_3\).
+This follows from the four mutually orthogonal sign vectors of the
+complementary pairs. The parity-odd block is
+\begin{equation}\label{eq:parity-T}
+ B_o=TT^*,\qquad
+ T=\begin{pmatrix}a_0\id_4&A\\ C&b_0\id_4\end{pmatrix},
+ \qquad \tr B_o=4.
+\end{equation}
+Use single-excitation basis vectors in the first row block and
+three-excitation vectors labelled by their missing site in the second.
+The columns are the raising and lowering Kraus vectors.
+
+We will use \(0\le B\le2\id\), valid for every pure four-qubit input.
+Indeed, in any \(2|2\) magic-basis cut the two positive summands of
+\(B\) are \((\Omega_4\otimes\mathrm{id})(\rho)\) and
+\((\mathrm{id}\otimes\Omega_4)(\rho)\), as in
+Proposition~\ref{prop:Schmidt}.
+Each has nonzero eigenvalues \(\lambda_i+\lambda_j\), \(i<j\),
+where \(\lambda\) is the Schmidt probability vector.
+Each summand is therefore at most \(\id\), regardless of whether the
+two summands have a common eigenbasis. In particular \(B_o\le2\id\).
+
+\paragraph{A complementary pair of mass at least one half.}
+Suppose \(q_0\ge1/2\), and put \(p=1-q_0=\sum_{i<j}|a_{ij}|^2\).
+The off-diagonal block of \(B_o\) is
+\(D=a_0C^*+\bar b_0A\).
+Write \(D=U|D|\), extending the polar factor to a unitary on its
+kernel. Conjugate \(B_o\) by \(\diag(\id_4,U)\); the upper-right
+block becomes \(DU^*=U|D|U^*\), which is Hermitian.
+Lemma~\ref{lem:blocks} then gives
+\[
+ B_o\prec(q_0\id_4+F)\oplus0,\qquad
+ F=AA^*+UCC^*U^*
+\]
+with the unitary \(U\) just chosen.
+The homogeneous Takagi estimate in the preceding section gives
+\(\|A\|_\infty^2,\|C\|_\infty^2\le3p/2\).
+Consequently \(0\le F\le3p\id\), \(\tr F=4p\), and
+\[
+ \tr(F-p\id)_+\le2p.
+\]
+For one eigenvalue above \(p\), use the bound \(3p\); for two or more,
+use total trace \(4p\) minus at least \(2p\).
+It follows that \(\tr(B_o-\id)_+\le2(1-q_0)\).
+The even-block excess is \(2q_0-1\), so \(\tr(B-\id)_+\le1\).
+
+An even number of local bit flips permutes the four complementary
+pairs and preserves the spectra of the parity blocks.
+Thus this argument applies whenever \(\max_jq_j\ge1/2\).
+
+\paragraph{All complementary-pair masses at most one half.}
+Assume now \(q_j\le1/2\) for every \(j\).
+Write the amplitudes in complementary pair \(j\) as \(x_j,y_j\), and put
+\(\delta_j=|x_j|^2-|y_j|^2\), \(c_j=x_jy_j\).
+The four sign vectors are orthogonal, so the one-body Bloch length is
+\[
+ a=A_1=4\sum_j\delta_j^2.
+\]
+Spin flip pairs complementary even-parity strings with the same sign,
+giving
+\[
+ \tau=4\left|\sum_j c_j\right|^2
+ \le16\sum_j|c_j|^2
+ =4\sum_jq_j^2-a.
+\]
+The general pure-state identity
+\(\tr B^2=4+a+2\tau\) follows directly from
+\eqref{eq:Q} and \(\langle\psi|W|\psi\rangle=2+a/2\).
+Subtract the even-block squared trace to obtain
+\[
+ \tr B_o^2=4+a+2\tau-4\sum_jq_j^2
+ \le4+4\sum_jq_j^2-a\le6-a,
+\]
+where \(\sum_jq_j^2\le1/2\) uses the mass cap.
+
+If \(a\ge4/3\), then \(\tr B_o^2\le14/3\).
+A violation \(S=K_2(B_o)>3\), with \(\tr B_o=4\) and dimension eight,
+would require
+\[
+ \tr B_o^2\ge\frac{S^2}{2}+\frac{(4-S)^2}{6}
+ >\frac92+\frac16=\frac{14}{3},
+\]
+a contradiction. Thus \(K_2(B_o)\le3\).
+Together with \(B_o\le2\id\) and \(\tr B_o=4\), this implies
+\(\tr(B_o-\id)_+\le1\). The even block is at most \(\id\), so
+\(\tr(B-\id)_+\le1\).
+
+Both branches with this stronger bound give
+\(\tr(W-\id)_+\le3\) after adding \(2\rho\).
+The only remaining case is \(a<4/3\), which satisfies
+\(a\le17/10\) and is already covered by
+Theorem~\ref{thm:moment}. We claim the \(W\) inequality there, without
+claiming that the stronger \(B\) inequality has been proved in that case.
+This completes uniform flat alignment for all pure even-parity inputs.
+
+A single local bit flip gives the odd-parity result.
+Every state commuting with \(\Pi\) is a convex combination of states
+supported in its two eigenspaces. Lemma~\ref{lem:four-lift} gives all
+weights and reference states.
+For a noiseless reference, restrict the trace-preserving channel
+\(W/8\) to either linear input subspace \(\mathcal P_\pm\).
+Its universal pure-output bound extends by the complementary-channel
+argument; then use the parity-sector convex
+decomposition and the same lifting lemma.
+Local-unitary covariance of the flat result and the qubit reference
+decomposition give the final extensions.
+\end{proof}
+
+The hypothesis allows coherence between different even excitation
+numbers, or between different odd excitation numbers. It does not
+allow arbitrary coherence between the two parity eigenspaces.
+In particular it subsumes Corollary~\ref{cor:number}, while leaving the
+unrestricted four-qubit conjecture unresolved.

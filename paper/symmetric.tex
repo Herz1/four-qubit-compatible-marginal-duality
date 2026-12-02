@@ -1,0 +1,113 @@
+\section{Symmetric-subspace inputs in every local dimension}
+Let \(\operatorname{Sym}^n(\C^d)\) denote the fully symmetric tensor
+subspace. Support in this subspace is stronger than permutation
+invariance of a mixed density matrix.
+
+\begin{theorem}[Symmetric-subspace alignment]\label{thm:symmetric}
+Let \(R\) be any finite-dimensional noiseless reference, and let
+\(\rho\) be supported on
+\(\mathcal H_R\otimes\operatorname{Sym}^n(\C^d)\).
+For arbitrary \(w_i\ge0\), \(t=\sum_iw_i\),
+\[
+ \sum_iw_i\,\rho_{R,-i}\otimes\id_i
+ \prec\diag\bigl(t,w_1^{[d-1]},\ldots,w_n^{[d-1]},0,\ldots\bigr).
+\]
+The conclusion extends to convex mixtures of local-unitary images.
+For \(d=2\), arbitrary site-dependent \(Q_i\) may replace the identities,
+with the same nonzero target entries as in Theorem~\ref{thm:W},
+padded by zeros to the full reference--physical dimension.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the flat active-set assertion for pure inputs:
+for \(A\subseteq[n]\), \(m=|A|\), the target is
+\((m,1^{[m(d-1)]},0,\ldots)\).
+Absorb passive sites into \(R\). A globally symmetric physical input
+is symmetric on the \(m\) active sites, even when entangled with \(R\).
+The case \(m=1\) follows directly from \(\rho_R\otimes\id_d\).
+
+For \(m\ge2\), use matrix units \(E_{ab}=\ket a\bra b\).
+The \(md^2\) vectors \(E_{ab}^{(i)}\psi\) form a Kraus Gram matrix for
+\(F_A(\rho)=\sum_{i\in A}\rho_{R,-i}\otimes\id_i\).
+Permutation symmetry gives the block form
+\[
+ G=\id_m\otimes(D-C)+J_m\otimes C
+ \simeq G_s\oplus G_t^{\oplus(m-1)},\quad
+ G_s=D+(m-1)C,\quad G_t=D-C.
+\]
+Here \(D,C\) are \(d^2\times d^2\) matrices, \(C=C^*\),
+\(\tr D=d\), and
+\(\tr C=\langle\psi|\operatorname{SWAP}_{12}|\psi\rangle=1\).
+The nonzero spectra of \(G\) and \(F_A\) agree.
+
+We first bound the standard branch. For a coefficient matrix \(X\),
+\[
+ \langle X,G_t X\rangle
+ =\frac12\|(X_1-X_2)\psi\|^2\le\|X\|_{\rm HS}^2.
+\]
+To prove the inequality, the two-site reduced state is supported on
+\(\operatorname{Sym}^2(\C^d)\), so decompose it into pure symmetric
+vectors. Such a normalized vector has a symmetric coefficient matrix
+\(M=U\diag(s_1,\ldots,s_d)U^{\mathsf T}\), \(s_i\ge0,\sum_i s_i^2=1\).
+After replacing \(X\) by \(U^*XU\),
+\[
+ \|XM-MX^{\mathsf T}\|_{\rm HS}^2
+ =2\sum_{i<j}|s_jX_{ij}-s_iX_{ji}|^2
+ \le2\sum_{i<j}(s_i^2+s_j^2)(|X_{ij}|^2+|X_{ji}|^2)
+ \le2\|X\|_{\rm HS}^2.
+\]
+Thus \(0\le G_t\le\id\) and \(\tr G_t=d-1\), so
+\(G_t\prec(1^{[d-1]},0,\ldots)\).
+
+For the site-symmetric branch use bosonic creation and annihilation
+operators \(a_b^*,a_b\) on symmetric tensor powers.
+The collective matrix unit is
+\(\sum_i E_{ab}^{(i)}=a_a^*a_b\).
+The uniform site combinations of the Kraus vectors therefore give an
+operator isospectral, apart from zeros, to \(G_s\):
+\[
+ \frac1m\sum_{a,b}a_a^*a_b\,\rho\,a_b^*a_a
+ =\sum_a a_a^*\,\sigma\,a_a,\qquad
+ \sigma=\frac1m\sum_ba_b\rho a_b^*
+       =\tr_{\rm one\ site}\rho .
+\]
+This is the unnormalized one-step symmetric cloning map, a special case of the
+coherent-state majorization setting of \cite{LS}.
+For a pure \(\sigma=\proj{\phi}\), its \(d\times d\) creation-vector
+Gram matrix is
+\[
+ \bigl(\langle\phi|a_a a_b^*|\phi\rangle\bigr)_{a,b}
+ =\id_d+\gamma^{\mathsf T},\qquad
+ \gamma_{ab}=\langle\phi|a_a^*a_b|\phi\rangle,\quad
+ \gamma\ge0,\quad\tr\gamma=m-1.
+\]
+Its spectrum is majorized by \((m,1^{[d-1]})\).
+A pure-state decomposition of \(\sigma\), including its reference,
+and Ky Fan convexity prove the same statement for mixed \(\sigma\).
+Therefore \(G_s\prec(m,1^{[d-1]},0,\ldots)\).
+
+Take direct sums of the branch bounds to obtain the active-set target
+\((m,1^{[m(d-1)]},0,\ldots)\).
+Order the weights and use the nested active-set decomposition from
+Theorem~\ref{thm:W}; the aligned targets share one order, with each site
+contributing \(d-1\) tied coordinates.
+Convexity, local-unitary covariance, and, for qubits, the flat-plus-rank-one
+reference decomposition complete the proof.
+\end{proof}
+
+The cloning inequality is an established ingredient, not claimed as a
+new theorem. The other ingredient is the contraction of the standard
+Gram branch. A reference extension of a universal output-majorization
+bound on an input subspace also follows abstractly from Stinespring
+purification: the joint output for a pure reference--input state has
+the spectrum of the complementary channel on its reduced input;
+convexity and the equality of complementary pure-input spectra give
+the bound. Thus reference assistance is not presented as an independent
+novelty claim. The same observation extends the flat and qubit-reference
+results for \(\mathcal V_n\) to joint inputs supported on
+\(\mathcal H_R\otimes\mathcal V_n\).
+
+We do not infer the theorem for arbitrary permutation-invariant mixed
+states containing other Schur sectors. Nor do we claim the
+site-dependent qubit-reference argument for arbitrary qudit reference
+spectra.

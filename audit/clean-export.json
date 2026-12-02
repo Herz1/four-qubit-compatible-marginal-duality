@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-02T04:43:14.627614+00:00",
+  "source_tree": "121d2441f63ddf1500716ebcbb03df1a9ad51e30",
+  "exported_files": 94,
+  "archive_sha256": "669732091a0bd8b8a0542b17bb4a6052c23a7c902efed70cb57ac481a781c14f",
+  "method": "git archive of staged tree; fresh directory; actual interpreter",
+  "scope": "Core tests and JSON validation; no ignored local files or downloaded papers",
+  "note": "The tree precedes generated audit-log updates; source-content SHA256 is in test-run.txt"
+}

@@ -17,4 +17,4 @@ This equivalence is exact:
 - If the operator inequality holds, the fractional-cover dual has value at most k, hence a feasible z exists for every P and the original majorization holds for every weight vector.
 - If it fails at (rho,y,k), choose P to be a top-k spectral projector of M_y(rho). The cover dual exceeds k, so the dual witness LP is infeasible and strong LP duality produces a weight vector violating majorization.
 
-The key advantage is that the difficult quantifier over 16 weights has been replaced by a single Ky Fan inequality for a positive linear combination of the 16 unnormalized marginals. The right-hand penalty is explicit and purely combinatorial. This is the main analytic target of the project.
+This is a standard positive-part/minimax reformulation of majorization. It retains the universal quantifier over all nonnegative y and does not resolve the difficult spectral inequality. The explicit penalty is useful computationally; the current paper's main results are the separately proved structured-state theorems.
